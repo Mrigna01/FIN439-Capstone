@@ -1,6 +1,6 @@
 # Decision memo — Campus Scholarship Reserve
 
-I used Codex to integrate the valuation and portfolio apps, build and test the review controls, and draft this memo. I used ChatGPT to extract the fictional DUOL amendment terms through the manual fallback.
+I used Codex to integrate the valuation and portfolio apps, build and test the review controls, and draft this memo. 
 
 The analysis and the decision are mine. This project is for education, not investment advice.
 
