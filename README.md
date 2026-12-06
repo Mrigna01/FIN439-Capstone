@@ -1,12 +1,24 @@
-# Integrated Financial Analysis System
+# FIN 439 Capstone — Integrated Financial Analysis System
 
-I used ChatGPT through Codex to adapt the app, and check calculations. I am responsible for the analysis and committee decision. This is for education, not investment advice.
+I used Codex to inspect and integrate my earlier projects, build and test the app and its AI guard, and prepare submission drafts. I used ChatGPT through the app’s manual fallback to extract terms from a fictional DUOL amendment.
 
-The app helps the investment committee of a fictional $1 million scholarship reserve decide whether to pilot a portfolio process. The recommendation is a **paper pilot of 75% SGOV and 25% VT**, with funding held until return assumptions, costs and open mandate checks are verified. [Decision memo](docs/decision-memo.md) · [Executed results](data/decision-output.md)
+The analysis and the decision are mine. This project is for education, not investment advice.
 
-## Run from the capstone folder
+## The committee decision
 
-Open the FIN439-Capstone folder. Use Python 3.13 and a browser. On macOS or Linux, use a shell with Python 3.13 on the path. On Windows, use `py -3.13` to create the environment and `.venv\Scripts\Activate.ps1` in PowerShell. If the local environment already exists, activate it and start Streamlit.
+**Proposed financial action.** Retain the 75% SGOV / 25% VT ETF-only paper pilot and hold funding. Under a fictional DUOL amendment, the app can size a candidate for paper review after source confirmation. **Proposed system verdict.** Approve for supervised paper review within the demonstrated scope, with a separate review required before deployment or funded use. [Decision memo](docs/decision-memo.md)
+
+| Evidence | Result |
+|---|---|
+| Default ETF pilot | 5.66% historical modeled net return and 75% eligible reserves. The fixed mix screens at 4.12% net on forward inputs against the 5.50% hurdle. |
+| Confirmed fictional amendment | $114.20 Low-case value against a $149.42 unadjusted close, or 23.57% downside. Maximum 1.0606% DUOL, transferred from VT. The 25 bp ($2,500) NAV-loss budget binds. |
+| Published locked stress | $106.33 Low-case value, 28.84% downside and 0.8668% maximum DUOL weight. The same loss budget binds and the illustrative action remains paper review. |
+
+[Offline executed sizing output](data/amendment-output.md) · [Genuine manual run](docs/ai-amendment-evidence-template.md) · [Locked result](docs/capstone-locked-result.md)
+
+## Run locally
+
+Clone [FIN439-Capstone](https://github.com/Mrigna01/FIN439-Capstone) and open that folder in a terminal. Install Python 3.13 and put `python3.13` on PATH. The commands below are for macOS or Linux. On Windows PowerShell, create the environment with `py -3.13 -m venv .venv` and activate it with `.venv\Scripts\Activate.ps1`, then use the same install and run commands.
 
 ```sh
 python3.13 --version
@@ -16,64 +28,28 @@ python -m pip install -r requirements.txt
 python -m streamlit run app.py
 ```
 
-Open the local URL printed by Streamlit. Campus opens with 60 monthly returns, 10 bp additional annual cost, a 5.50% net return target, and a 4% reserve floor. Compare equal weight, the 60/40 benchmark and the constrained mix. Open **Mandate checks by portfolio** and change **Additional annual cost (bp)** to 30 to see the original pilot and reoptimized weights side by side. The **Point-in-time signal and data card** explains when the archived VT signal can be used.
+Open the local URL printed by Streamlit. **Historical** shows the ETF pilot and scholarship reserve checks. Switch to **Forward assumptions — illustrative** to see the fixed ETF pilot against the forward hurdle. Scroll to **DUOL Amendment Review** for the default action and frozen November 19, 2026 evidence replay.
 
-Open **Operational mandate evidence** to review scheduled scholarship cash, issuer exemptions and residual exposure, turnover, liquidity and account permissions for a selected mix. Edit the fictional payment dates, starting cash and starting ETF weights under **Illustrative operational inputs**. The report uses the checked-in defaults and runs offline. [Evidence snapshot](data/operational-evidence.json) · [Executed results](data/decision-output.md#operational-mandate-evidence)
+To reproduce the already documented paper candidate without credentials, select **Manual fallback**, paste the JSON under **Actual response received** in the genuine manual run, then read the displayed clauses and confirm them against the fictional amendment. The app recomputes the DCF and sizing locally. The default ETF decision remains visible. [Saved ChatGPT response](docs/ai-amendment-evidence-template.md#actual-response-received)
 
-**Opening cash for standalone payment illustration (USD)** reduces the ETF balance in the payment schedule only. The selected ETF weights apply to the remaining illustrative invested balance. The main portfolio retains its full ETF allocation, with the same return, risk, reserve dollars, turnover and liquidity results. The illustration does not establish payment readiness for that portfolio.
+### Purdue API or a new manual extraction
 
-The app opens in **Historical** mode. Select **Forward assumptions — illustrative** in the sidebar to compare sourced annual return proxies at the same 5.50% net hurdle, with historical covariance for risk. The November 19 forward scenario keeps the November 17 signal as historical evidence. [Source record](data/forward-assumptions.json) · [Forward results](data/forward-output.md)
+For the API, create a key in Purdue GenAI Studio under **Settings → Account → API Keys**, copy `.env.example` to the ignored local `.env`, and fill in `GENAI_API_KEY`. Set `GENAI_MODEL` if your account requires a model other than the default `gpt-oss:120b`. Import the settings with `set -a`, `source .env`, and `set +a` in the terminal before starting Streamlit. Select **Extract terms with Purdue GenAI Studio**. For the manual route, copy the exact prompt shown in the app into your AI tool and paste the actual response. Both routes use the same guard and explicit confirmation. [RCAC API guide](https://docs.rcac.purdue.edu/services/genai/api/)
 
-## DUOL Amendment Review
+## Reproduce and audit
 
-Scroll to **DUOL Amendment Review** for the frozen November 19, 2026 evidence replay. The default retains the ETF-only paper pilot. The section shows a fictional amendment and uses GenAI to propose its authority, position cap, loss budget, and conditions. The app verifies the complete source quotes, term meanings, values, units, bounds, and source coverage. Review every quote against the displayed amendment and explicitly confirm before the app sizes a hypothetical candidate. The funding hold applies throughout.
-
-### Purdue GenAI Studio and manual fallback
-
-The app starts without credentials. To use the API, create a key under **Settings → Account → API Keys** in Purdue GenAI Studio. Copy `.env.example` to `.env` and fill in `GENAI_API_KEY` locally. Leave `GENAI_MODEL` blank for `gpt-oss:120b`, or enter a hosted model ID available to your account. The app reads exported environment variables. [Official RCAC API guide](https://docs.rcac.purdue.edu/services/genai/api/)
-
-From the capstone folder, run:
-
-```sh
-set -a
-source .env
-set +a
-.venv/bin/python -m streamlit run app.py
-```
-
-Select **Extract terms with Purdue GenAI Studio**. If the API fails, choose **Manual fallback**, copy the exact prompt from the app into your AI tool, and paste its actual response into the app. Both routes apply the same validation and confirmation. Use the [AI evidence template](docs/ai-amendment-evidence-template.md) to document a genuine response and your own challenge or correction.
-
-The validator is scoped to the bundled fictional amendment and its supported conditions. New wording or a new condition can require a review of the validation rules. The [offline sizing example](data/amendment-output.md) and `tests/fixtures/amendment-extraction.json` are routine verification artifacts. A genuine model response and student judgment belong in the evidence record.
-
-Manifest entry for the live AI call is `amendment_ai.py::request_extraction()`. The guard is `amendment_ai.py::validate_extraction()`, and the confirmation gate is `amendment_ai_ui.py::confirmed_terms()`.
-
-The capstone starts from the [Campus Reserve source commit](https://github.com/Mrigna01/FIN439-Campus-Reserve/commit/463184effb38276722e7e81398e39d625860256c). The ETF historical and forward engines and operational checks are carried forward. The [DUOL source commit](https://github.com/Mrigna01/Duolingo-research-project/tree/f8af46b) supplies the unmodified `duol/model.py`, five working CSVs and two raw closing-price archives. The [original source map](https://github.com/Mrigna01/Duolingo-research-project/blob/f8af46b/docs/sources.md) documents the financial inputs and their provenance.
-
-`amendment.py` reproduces the Low scenario in Project 1's `analysis.compute()` using annual growth −3 percentage points, gross margin −1 point and R&D as a share of revenue +1 point. It reruns the checked DCF and matches the Nasdaq Close/Last to the Yahoo raw close on the valuation date. Its sizing rule takes the smallest of the available VT weight, the direct-position cap and the NAV-loss budget divided by modeled DUOL downside. The candidate transfers that weight from VT to DUOL. Eligible reserves and scholarship funding stay with the original eligible holdings. The stress holds the other holdings flat, and the issuer screen carries forward the case's ETF exemptions. For the amended allocation, annual net return, liquidity, permissions and turnover still require evidence. All runtime inputs are local to this folder.
-
-Generate the saved example with `python report.py --amendment > data/amendment-output.md`.
-
-## Reproduce and test
-
-With the environment activated, run these from the repository root.
+With the environment active, run:
 
 ```sh
 python -m unittest discover -s tests -v
-python report.py
+python report.py --amendment
 python report.py --forward
 ```
 
-To refresh the checked-in report from the same data, run `python report.py > data/decision-output.md`. The app and report use the same [scenario engine](campus.py) and [portfolio calculations](portfolio.py). Only the app and its smoke test require Streamlit, pinned in [requirements.txt](requirements.txt). The frozen price archive needs no API key or live download.
+The amendment report is an offline calculation using fixed illustrative terms. The validation record identifies the genuine manual AI evidence, fixture tests, and locked record separately. [Validation and AI use](docs/validation-and-ai-use.md)
 
-## Data and scope
+## Model, data and reuse
 
-Yahoo Finance USD adjusted closes were retrieved October 22, 2026 and cover September 2021 through September 2026. Fund expenses are already reflected in the historical fund prices. The additional cost control is an illustrative uniform annual drag. Historical estimates, a single price vintage and a five-point allocation grid support a classroom pilot. The operational review uses saved evidence and fictional inputs. Funding remains on hold pending client-specific verification. No data refresh occurs automatically. [Sources, data card and validation](docs/validation-and-ai-use.md)
+Project 1 supplies the frozen DUOL FCFF model, five working CSVs, and raw closing-price archives. The September 21, 2026 DCF uses June 30 financials and August month-end beta inputs. The app verifies the $149.42 unadjusted close against both archived sources. Project 2 supplies the ETF grid, scholarship checks and forward comparison. ETF estimates use USD adjusted monthly closes through September 30, retrieved October 22. The historical ETF decision is dated November 17 and the broader replay is dated November 19. [Project 1 commit](https://github.com/Mrigna01/Duolingo-research-project/tree/f8af46b) · [Project 1 source map](https://github.com/Mrigna01/Duolingo-research-project/blob/f8af46b/docs/sources.md) · [Project 2 commit](https://github.com/Mrigna01/FIN439-Campus-Reserve/commit/463184effb38276722e7e81398e39d625860256c)
 
-## Reuse
-
-The original [FIN439Project2 lab repository](https://github.com/Mrigna01/FIN439Project2) supplied the [portfolio math and snapshot](https://github.com/Mrigna01/FIN439Project2/tree/15a6d0a3dd1bf883e264aa1d3a0f18596ad5c03b), the [Campus mandate and grid results](https://github.com/Mrigna01/FIN439Project2/blob/15a6d0a3dd1bf883e264aa1d3a0f18596ad5c03b/lab15.md), and the [Lab 16 cutoff approach](https://github.com/Mrigna01/FIN439Project2/blob/13c235e/asof.py). The final app adds rule-level checks, costs, comparable baselines, a real archived VT signal, and a shared scenario report. The Meridian training UI, fictional Lab 16 prices, standalone investor apps, standalone mandate demo, and prior lab scripts stay in the original repository.
-
-- [Requirements audit](docs/requirements-audit.md)
-- [Submission manifest](docs/submission-manifest.md)
-- [Video scripts](docs/video-scripts.md)
-- [Locked prediction worksheet](docs/validation-and-ai-use.md#locked-changed-input-record)
+The DUOL downside is the positive gap from the close to the Low-case value, as a fraction of the close. The smallest of available VT, the direct cap and the NAV-loss limit sets paper size. The model holds other assets flat in the stress and keeps DUOL outside scholarship payment funding. The AI extracts proposed authority, caps and conditions from the supported fictional text. Code checks quotes, values, units and coverage before requesting source confirmation. The manifest identifies the API call and guard. [Submission manifest](docs/submission-manifest.md) · [Recording guide](docs/video-scripts.md) · [Launch-post draft](docs/launch-post.md)

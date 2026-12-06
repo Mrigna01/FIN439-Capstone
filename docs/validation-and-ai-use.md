@@ -8,9 +8,31 @@ I checked whether the extracted 25 bp loss budget applied to the DUOL position o
 
 After confirmation, the app sized the hypothetical allocation at **1.0606% DUOL** for committee paper review, funded from VT. The **25 bp NAV-loss budget** bound, equivalent to **$2,500** on $1 million of NAV. The ETF-only baseline was 75% SGOV and 25% VT. The illustrative candidate held 75% SGOV, 23.9394% VT, and 1.0606% DUOL. Funding and trades remained prohibited under the fictional amendment. [Confirmed app result](manual-ai-result.png)
 
+## Separate Purdue API smoke check
+
+On December 6, 2026, at 02:21:24 UTC, one call to Purdue GenAI Studio using the configured local environment returned a response that passed `validate_extraction()`. The returned model identifier and raw reply were not retained in the smoke record. The check stopped before source confirmation or sizing and did not run a portfolio scenario. The December 5 ChatGPT manual run remains the documented student source challenge. [API implementation](../amendment_ai.py#L68) · [Validation guard](../amendment_ai.py#L105)
+
+## Capstone AI use and disposition
+
+| Interaction | Tool and use | Disposition |
+|---|---|---|
+| December 5–6, 2026 | Codex assisted repository review, integration, validation, test fixtures, and drafting. Model version is unrecorded here. | Routine deterministic tests and evidence reconciliation checked the work. The locked prediction was student-authored with AI closed. The proposed committee recommendations remain subject to student approval. |
+| December 5, 2026, Eastern | ChatGPT through Manual fallback extracted the fictional amendment. No specific model version was recorded. | I checked the whole-portfolio NAV denominator and accepted the response as returned. |
+| December 6, 2026, UTC | Purdue GenAI Studio ran a separate API extraction smoke check. | The response passed the guard. It was not used in sizing or in the locked run. |
+
 ## Capstone routine verification
 
 The previously executed capstone suite passed 34 tests on Python 3.13.18. Handwritten fixtures exercised the confirmation gate, rejected unsupported or contradictory inputs, and covered the API failure path with a mocked client. The offline sizing report used fixed illustrative terms. [Routine tests](../tests/test_amendment.py) · [Fixture](../tests/fixtures/amendment-extraction.json) · [Offline sizing report](../data/amendment-output.md)
+
+### README-only cold check
+
+On December 5, 2026, Eastern time, a disposable copy of published commit `1d5c4443fdc8dc9647237946e07ba6880dc478a4` used the revised draft README and a new Python 3.13.18 environment on macOS. Dependency installation succeeded. A localhost Streamlit server started, its root page and health endpoint responded, and the app opened through Streamlit AppTest without an API key. The initial automated suite had one first-render test timeout at 15 seconds. A rerun in the same clean environment passed all **34 tests** without changes. Cold first render can therefore take longer than the test timeout on this machine.
+
+The two README report commands reproduced the saved amendment and forward outputs byte for byte. A separate AppTest check pasted the saved genuine JSON in Manual fallback, observed no candidate before confirmation, then confirmed the displayed **1.0606%** maximum DUOL weight and **$2,500** modeled loss. The test used the restored 74% gross margin. The published locked scenario was not rerun.
+
+### Cross-component test
+
+A routine fixture replaces the quote-basis metadata with “adjusted close” while keeping the original ETF comparison and mandate tables available. The app blocks DUOL sizing and reports that an unadjusted USD-per-share close is required. This tests the interface between the valuation reference price and portfolio sizing. [Test](../tests/test_amendment.py#L52)
 
 ## Capstone Locked Changed-Input Record
 

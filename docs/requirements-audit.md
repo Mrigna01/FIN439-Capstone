@@ -1,17 +1,16 @@
-# Project 2 requirements and evidence
+# Capstone submission audit — draft
 
-Reviewed the [assignment](https://github.com/CinderZhang/FIN43900-Fall2026/blob/main/projects/project-2-investment-management-application.md), [student checklist](https://github.com/CinderZhang/FIN43900-Fall2026/blob/main/projects/major-project-student-checklist.md), [submission architecture](https://github.com/CinderZhang/FIN43900-Fall2026/blob/main/PROJECT-SUBMISSION-ARCHITECTURE.md) and [Lab 20](https://github.com/CinderZhang/FIN43900-Fall2026/blob/main/lessons/week-13/lab-20-project2-readiness.md). Project 2 uses Markdown, has no Edition A/B or research-evolution submission, and retains the locked prediction and three video requirements.
+| Course requirement | Evidence and status |
+|---|---|
+| Runnable Python web app and visible output | [README](../README.md) and [executed output](../data/amendment-output.md). See the validation record for the clean-copy run. |
+| Material corporate-to-investment integration and reuse | The DUOL Low-case value drives the paper sizing rule. [Memo](decision-memo.md) and [reuse and data boundary](../README.md#model-data-and-reuse). |
+| Guarded load-bearing AI and student challenge | [Manifest](submission-manifest.md) gives the file and function. [Manual run](ai-amendment-evidence-template.md) includes the exact prompt, response and student denominator check. The separate live smoke check is in the [validation record](validation-and-ai-use.md). |
+| Student-owned locked run | Published [prediction](https://github.com/Mrigna01/FIN439-Capstone/commit/5f95493775bff1a00dd120bcb93c9ca1e2225224) and [result plus screenshots](https://github.com/Mrigna01/FIN439-Capstone/commit/1d5c4443fdc8dc9647237946e07ba6880dc478a4). |
+| Cross-component test | [Adjusted-quote guard test](../tests/test_amendment.py) blocks DUOL sizing while preserving the ETF outputs and checks. |
+| Two recommendations, conditions and reversal triggers | [Decision memo](decision-memo.md), pending student approval. |
+| AI and ownership opening statements | Present in the [README](../README.md), [memo](decision-memo.md), [launch draft](launch-post.md) and all [video outlines](video-scripts.md). |
+| Capstone submission artifacts | Draft [14-row manifest](submission-manifest.md), [launch draft](launch-post.md), [memo](decision-memo.md), and [validation record](validation-and-ai-use.md). Recordings, final transcript links and timestamps, final publication and Brightspace receipt remain pending. |
 
-| Requirement | Original evidence and gap | Final evidence |
-|---|---|---|
-| Runnable app | Lab 15 Streamlit worked; Meridian default and setup assumed an environment | Campus default, fresh-clone steps in [README](../README.md), [app smoke check](../tests/test_app.py) |
-| Mandate | Lab 13 described the fictional client; Meridian checker used different rules | [Memo](decision-memo.md), app rule table and [engine](../campus.py) |
-| Two baselines plus constrained | Lab 14 baseline functions existed; Lab 15 showed two optimized mixes | Equal weight and 60/40 under the same active model as the constrained mix in [app](../app.py) and [output](../data/decision-output.md) |
-| Point-in-time signal | Lab 16 handled vintages for fictional rows | Real VT signal with archival availability gate, app data card and cutoff test |
-| Stress and stopping | Lab 15 window and estimates, Lab 20 stand-alone reserve scenario | Four common engine scenarios, fixed versus reoptimized, and [rule-level output](../data/decision-output.md) |
-| Forward assumptions | Historical returns formed the original screening inputs | [Separate forward scenario](../data/forward-output.md) compares dated external return proxies, fixed original weights and reoptimization at the same net hurdle. Includes return and recurring-cost sensitivities. |
-| Operational mandate evidence | Actual payout dates, cash, annual trade history and account permissions were unavailable. Portfolio weights alone could not establish five-day liquidity. | [Shared calculations and results](../data/decision-output.md#operational-mandate-evidence) show quarterly cash and stresses, dated issuer classifications and an unmapped-exposure bound, a no-flow rebalance and a dated liquidity screen. Funding remains on hold. |
-| Locked experiment | — | [17 bp worksheet and executed result](validation-and-ai-use.md#locked-changed-input-record), including the prediction snapshot and comparison |
-| Recommendation | Lab 15 proposed pilot without additional client costs | Cost-aware paper pilot, range and committee ask in [memo](decision-memo.md) |
-| Opening statements and video evidence | Prior README had a generic disclosure; no verified videos | README and memo disclosures; [manifest](submission-manifest.md#video-evidence-index) lists three recordings, timestamped transcripts and caption-track status |
-| Submission and access | Lab checkout links only | [Manifest](submission-manifest.md), with verified public repository and video link access |
+The validation record labels inherited Project 2 evidence separately. The [archived Project 2 transcripts](project-2/README.md) are background. The legacy locked-cost and ETF reports remain in the repository for provenance.
+
+[Capstone brief](https://github.com/CinderZhang/FIN43900-Fall2026/blob/ba2bc0d/projects/capstone-integrated-financial-analysis-system.md) · [Major-project checklist](https://github.com/CinderZhang/FIN43900-Fall2026/blob/ba2bc0d/projects/major-project-student-checklist.md) · [Week 16 submission guidance](https://github.com/CinderZhang/FIN43900-Fall2026/blob/ba2bc0d/lessons/week-16/capstone-submission-week.md)

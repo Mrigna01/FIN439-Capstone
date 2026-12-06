@@ -1,40 +1,41 @@
-# Recording scripts and screen sequence
+# Capstone recording guide
 
-These are proposed scripts. Use the opening statements only once you have reviewed the project, can explain the calculations, and own the decision. Put a small webcam view on the recording unless your approved accommodation provides an alternative. Record three separate YouTube videos with captions. Correct the captions and save the actual transcript for each video as `docs/transcript-video-1.txt`, `docs/transcript-video-2.txt`, and `docs/transcript-video-3.txt`. Add actual timestamps to the transcripts and to the manifest. Start a new timestamp at each evidence transition. Verify captions, tickers and numbers against what you actually said.
+Record with your face on camera, enable transcripts, and upload each video to YouTube as Unlisted or Public. The segment lengths are planning targets. YouTube URLs, actual durations, final timestamps and corrected transcript links are pending. Speak the two opening statements in each outline. Keep the capstone draft decisions subject to your approval.
 
-## Video 1 — How the system changed and one AI check
+## Video 1 — How I built it with AI (maximum 6:00)
 
-**Target 2:15, limit 3:00.**
+**Opening AI statement.** I used Codex to integrate my previous projects, build and test the review workflow, and draft materials. I used ChatGPT to extract terms from a fictional amendment through the app’s manual fallback.
 
-In the system-evolution segment, identify the external forward scenario as a later addition. Keep the original one-point VT calculation as the historical AI check.
+**Opening ownership statement.** The analysis and the decision are mine. This is for education, not investment advice.
 
-- **0:00–0:18 · Open on the repository.** “I used ChatGPT through Codex to help adapt my lab code, test the portfolio logic and prepare these materials. The analysis and decision are mine. This is for education, not investment advice.”
-- **0:18–0:55 · Show the old and new comparisons.** “The lab app compared two optimizer runs. That answered a stability question but left me without two transparent alternatives. The final app shows equal weight and the policy benchmark under the same inputs and rules as the optimizer.”
-- **0:55–1:45 · Show the AI check against the report.** “I checked whether the original pilot still met the target after a one-point cut to VT’s estimate. The earlier test showed 5.51% before additional client costs. The final case tests a net hurdle. I verified that subtracting 10 basis points yields 5.41%. The existing mix therefore fails even though the optimizer can find a new one.”
-- **1:45–2:15 · Explain the judgment change.** “That check changed my recommendation to a paper pilot with funding held. Adding equity to pass the modeled return test is a separate risk decision that needs committee review.”
+- **About 1 minute.** State the committee question and show the reused valuation and ETF engines. Explain the link from DUOL Low-case value to a paper position limit.
+- **About 2 minutes.** Show the saved exact prompt and original ChatGPT response. Explain your question about the 25 bp denominator. Point to the words “total portfolio NAV” and say why you accepted the extraction. Show source confirmation and the 1.0606% paper result.
+- **About 1½ minutes.** Explain what the guard checks and the difference between a genuine model response, authored test fixtures and the later live API smoke check. Mention that the live check stopped at extraction validation.
+- **About 1 minute.** Describe your own AI-off prediction and the subsequent commit and run sequence using saved evidence. Close with what the AI contribution changed in the workflow.
 
-## Video 2 — Code walkthrough
+## Video 2 — Technical overview (maximum 10:00)
 
-**Target 4:15, limit 5:00.**
+**Opening AI statement.** I used Codex to build and test the integration and draft materials. I used ChatGPT to extract the fictional amendment terms for source confirmation.
 
-In the math and reproduction segments, identify historical returns as the default and show how the forward mode replaces the means in the shared engine while retaining historical covariance. Use `python report.py --forward` for the separate exhibit. Describe the VT gate as historical.
+**Opening ownership statement.** The analysis and the decision are mine. This is for education, not investment advice.
 
-- **0:00–0:18 · Open on the repository.** “I used ChatGPT through Codex for app implementation, test suggestions and documentation. The analysis and decision are mine. This is for education, not investment advice.”
-- **0:18–1:15 · Show data flow.** Open `prices.csv`, `load_snapshot` and the archive metadata. Explain the source cross-check, 61 month-end prices, 60 returns, USD convention and the decision boundary.
-- **1:15–2:30 · Show portfolio math.** In `portfolio.py`, show weighted historical arithmetic returns and the covariance-based volatility calculation. Explain how the net cost is deducted before screening and how the five-point grid gives a finite, discrete search. In `campus.py`, show how the same inputs and checks govern the two baselines and the constrained candidate.
-- **2:30–3:10 · Show the signal gate.** Explain the adjusted-close ratio and October archive availability. Show where a nonpositive signal places the decision on hold without changing weights.
-- **3:10–4:15 · Reproduce and stress.** Run `python report.py` and show the saved table. Run the test command from the README. Show the 30 bp stress lowering the original mix to 5.46% net and the reoptimized mix raising VT to 30%. Identify the unverified liquidity and dated payout checks.
+- **About 2 minutes.** Show README startup and the app layout. Distinguish valuation and quote date (September 21), ETF data endpoint (September 30), and the November 19 replay. Explain adjusted ETF prices versus the unadjusted stock close.
+- **About 2 minutes.** Trace `duol/model.py` to `amendment.py` to the VT-funded size. Explain the three limits, the 25 bp whole-NAV denominator, the 75% reserve allocation and the funding hold.
+- **About 2 minutes.** Trace `request_extraction()`, `validate_extraction()` and `confirmed_terms()`. Show how the adjusted-quote fixture blocks DUOL while ETF checks survive.
+- **About 2½ minutes.** Show the immutable prediction and the saved changed-run screenshot. Explain the 74% to 72% gross-margin input, $106.33 low value, 28.84% downside, 0.8668% paper weight and unchanged action. Explain the scope of the observed checks. Use the captured results without changing the archived model input during recording.
+- **About 1 minute.** Explain the 4.12% versus 5.50% forward screen and what evidence would be required for funded use.
 
-## Video 3 — Investment committee
+## Video 3 — Committee presentation (maximum 8:00)
 
-**Target 4:00, limit 5:00. Open with the app already running on screen.**
+**First frame and opening.** Keep the Streamlit app running on screen with your face on camera while you speak both opening statements.
 
-Keep the historical live opening and cost stress. In the risk segment, show the November 19 forward comparison. The fixed pilot falls to 4.12% net against 5.50%, and the new modeled allocation carries 75% USIG and 7.79% historical-covariance volatility. Explain that the forward case strengthens the funding hold and requires updated monitoring.
+**Opening AI statement.** I used Codex to integrate and test this app and draft materials. I used ChatGPT to extract the hypothetical amendment terms and checked them against the source myself.
 
-- **0:00–0:20 · Live app and opening.** “I used ChatGPT through Codex to help build and check this app. The analysis and decision are mine. This is for education, not investment advice. I’m asking for a paper pilot of 75% SGOV and 25% VT, with funding held.”
-- **0:20–1:20 · Live portfolio and mandate.** Show the three portfolios and open rule verdicts. Explain that equal weight misses the return target and the benchmark lacks eligible reserves. The selected mix estimates 5.66% net and 3.82% annual volatility at 10 bp modeled cost.
-- **1:20–2:20 · Move one control live.** Set additional cost to 30 bp. Show the original mix at 5.46% net and the 70/30 reoptimized mix. Explain why a qualifying new mix does not authorize a switch. The feasible sensitivity range is 70–90% SGOV and 10–30% VT.
-- **2:20–3:20 · Explain the risks.** Show the 36-month comparison and the VT data card. Explain why one archived trend signal and historical arithmetic returns cannot establish forward returns or investor-level liquidity. Monitor estimated net return, costs, reserve coverage and scheduled payouts.
-- **3:20–4:00 · Close with the ask.** “Approve the paper pilot only. If the mix falls below the 5.50% estimated net target or fails the reserve floor, stop and bring the mandate back to committee. Hold for review if the signal is unavailable or nonpositive. Before funding, verify execution costs, five-day liquidity, issuer exposure and turnover.”
+**Opening ownership statement.** The analysis and the decision are mine. This is for education, not investment advice.
 
-[Decision memo](decision-memo.md) · [Generated output](../data/decision-output.md)
+- **About 1½ minutes.** Show the live default, 75% SGOV / 25% VT on paper, and the 4.12% forward result against 5.50%. Ask the committee to retain the ETF-only pilot and hold funding.
+- **About 2 minutes.** Show the live hypothetical review by pasting the saved genuine JSON and confirming against the fictional text. State 23.57% downside, 1.0606% paper weight and 25 bp ($2,500) binding loss. Show that DUOL replaces VT and the scholarship reserve remains intact.
+- **About 1½ minutes.** Use the saved stress screenshot and distinguish 0.8668% DUOL from the baseline candidate. Explain that the illustrative paper action held and that funded checks are unresolved.
+- **About 2 minutes.** Ask separately for approval of supervised paper review. State the limits on use and the conditions for revisiting the financial action or withdrawing approval of the tool.
+
+After recording, check captions for DUOL, SGOV, VT, NAV, FCFF, the numbers above, and the distinction between percentage points and basis points. Save or link the corrected transcripts and fill the manifest index.
