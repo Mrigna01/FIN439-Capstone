@@ -14,7 +14,17 @@ The previously executed capstone suite passed 34 tests on Python 3.13.18. Handwr
 
 ## Capstone Locked Changed-Input Record
 
-Pending the student-owned AI-off prediction, GitHub lock, and run. [Blank template and handoff](locked-changed-input-handoff.md)
+The student locked the AI-off prediction on GitHub before the reported December 6, 2026, 02:08 UTC execution. The run changed only the 2030 gross-margin base input from 0.74 to 0.72 (74.0% to 72.0% of revenue). The Low-case margin moved from 73.0% to 71.0%. Both runs used the saved, source-confirmed response through Manual fallback. [Immutable prediction commit](https://github.com/Mrigna01/FIN439-Capstone/commit/5f95493775bff1a00dd120bcb93c9ca1e2225224) · [Result record](capstone-locked-result.md) · [Baseline screenshot](locked-baseline.png) · [Changed-run screenshot](locked-changed-result.png)
+
+| Prediction | Observed comparison |
+|---|---|
+| Low-case value near $106, down roughly 7% | $114.20 → $106.33 per share, down 6.89% using displayed values |
+| Downside near 29% | 23.57% → 28.84% against the unchanged $149.42 close |
+| DUOL paper weight near 0.87% of NAV, with VT taking the difference | DUOL 1.0606% → 0.8668% and VT 23.9394% → 24.1332%, an offset of 0.1938 percentage points |
+| NAV-loss budget binds above 12.5% downside, with 25.00 bp ($2,500) stressed loss | 28.84% was above 12.5%. The loss budget still bound, with 25.00 bp ($2,500) stressed loss |
+| Positive weight, issuer screen passes, paper-review action stays the same | The candidate remained positive, passed the modeled issuer screen under stated assumptions, and remained eligible for paper review only |
+
+The result supports the stated directions and approximate magnitudes. The baseline screenshot is cropped to sizing and loss. Other baseline figures are corroborated by the saved sizing output and manual AI evidence. The screenshots do not show separate EBIT, FCFF, or terminal-value outputs. The changed run establishes passage of the displayed paper-review screens. The amended portfolio’s annual return hurdle, liquidity, permissions, and turnover remain unresolved. The published assumptions file retains the 0.74 base value. [Baseline sizing output](../data/amendment-output.md) · [Confirmed manual run](manual-ai-result.png)
 
 ## Evidence inherited from Project 2
 
