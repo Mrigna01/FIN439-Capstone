@@ -1,0 +1,14 @@
+# Capstone Locked Changed-Input Prediction
+
+Authored at (UTC): 2026-12-06T01:56:45Z
+Baseline Git commit and output location: 7c582a8bb9312860a1b08e577654ce7e43ed4e3a · docs/locked-baseline.png
+Run command or app path and settings: env -u GENAI_API_KEY .venv/bin/python -m streamlit run app.py · Manual fallback with the original recorded JSON, confirmed against the unchanged fictional amendment (authority on, 2% direct-position cap, 25 bp NAV-loss budget)
+Material input and file or control: gross_margin, year 2030, base_value column in duol/data/assumptions.csv
+Baseline value, units, and convention: 0.74 (decimal fraction of revenue = 74.0% gross margin); Low case applies −0.01 → 0.73
+Changed value, units, and convention: 0.72 (decimal fraction of revenue = 72.0% gross margin); Low case applies −0.01 → 0.71
+Inputs held fixed: All other assumptions.csv rows, the DUOL quote evidence ($149.42 unadjusted close, 2026-09-21), the ETF settings (75% SGOV / 25% VT), the amendment text and the saved AI response/confirmation
+Expected corporate output and direction: DUOL Low-case value per share falls from $114.20 to about $106 (down roughly 7%). The 2030 gross margin sets the last-year operating margin, and the terminal value uses that margin, so a 2-point cut flows into the terminal value, which makes up most of the valuation. Modeled downside rises from 23.57% to about 29%.
+Expected portfolio output and direction: Maximum DUOL paper weight falls from 1.0606% to about 0.87% of NAV (weight = 25 bp ÷ downside). The NAV-loss budget stays the binding limit, and the stressed loss stays at 25.00 bp / $2,500. VT rises by the same amount DUOL falls.
+Relevant threshold and expected committee action: The weight is the smallest of three limits: available VT weight (25%), the 2% direct-position cap, and the 25 bp NAV-loss budget divided by downside. The NAV-loss limit is lowest at every downside above 12.5%, so it stays binding. Action stays the same: "Bring the illustrative DUOL allocation to committee for paper review." The weight stays above zero and the issuer screen should still pass with a smaller DUOL position, so neither condition that would switch the action to "Keep the ETF-only paper pilot" is triggered.
+My reasoning: A lower margin cuts EBIT and FCFF in 2030 and in the terminal year. That lowers the Low-case value and raises downside. A larger downside shrinks the weight that fits inside the fixed 25 bp loss budget. The change only changes size, not the decision, because no threshold is crossed: the weight is still positive, still well under the 2% cap, and every model check should still pass.
+AI was closed while I wrote this prediction: yes
