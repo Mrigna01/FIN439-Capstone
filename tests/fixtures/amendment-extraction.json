@@ -1,0 +1,29 @@
+{
+  "authority": {
+    "value": true,
+    "unit": "paper_review",
+    "quote": "For this hypothetical exercise, the committee authorizes staff to bring a DUOL allocation forward for paper review."
+  },
+  "position_cap": {
+    "value": 2,
+    "unit": "percent_nav",
+    "quote": "A direct holding in DUOL may occupy at most 2% of total portfolio NAV."
+  },
+  "loss_budget": {
+    "value": 25,
+    "unit": "bp_nav",
+    "quote": "The most the portfolio may lose in the DUOL Low-case mark-down is 25 basis points of total portfolio NAV."
+  },
+  "conditions": [
+    {
+      "kind": "vt_funding_and_reserve_protection",
+      "quote": "Paper review is conditional on replacing VT dollar for dollar and keeping scholarship reserves out of the purchase."
+    },
+    {
+      "kind": "funding_and_trades_prohibited",
+      "quote": "Any funding or trade remains prohibited."
+    }
+  ],
+  "missing": [],
+  "conflicts": []
+}

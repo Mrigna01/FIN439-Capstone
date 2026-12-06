@@ -2,6 +2,8 @@
 
 import streamlit as st
 
+from amendment import UNRESOLVED, candidate_summary, review, valuation_summary
+from amendment_ai_ui import confirmed_terms
 from campus import DEFAULT, Inputs, STARTING_CAPITAL, TICKERS, load_snapshot, run, stress_action, stress_results
 from forward import FORWARD_LABEL, MONITORING_NOTE, RISK_NOTE, forward_detail, forward_stresses, load_forward, run_forward
 from operations import Assumptions, PAYMENT_ILLUSTRATION_NOTE, load_evidence, operational_detail
@@ -137,3 +139,46 @@ with st.expander("Return and risk assumptions"):
                  "monthly mean. Annual volatility is the square root of 12 times monthly variance, including "
                  "cross-fund covariance. Historical estimates are scenario inputs. The uniform annual cost "
                  "reduces estimated return once and leaves volatility unchanged.")
+
+
+st.subheader("DUOL Amendment Review")
+st.caption("Frozen November 19, 2026 evidence replay · Paper review only")
+historical = baseline["mixes"]["Constrained"]
+pilot_weights = " / ".join(f"{weight:.0%} {ticker}" for ticker, weight in zip(TICKERS, fixed) if weight)
+st.write(f"**Historical ETF paper pilot:** {pilot_weights} · {summary(historical)}.")
+try:
+    forward_pilot = run_forward(load_forward(), **kwargs)["mixes"]["Original weights"]
+except (OSError, ValueError, KeyError) as error:
+    st.warning(f"Fixed-pilot forward screen unavailable: {error}. Hold funding.")
+else:
+    st.write(f"On November 19 forward inputs the fixed pilot screens at **{forward_pilot['net']:.2%} net** "
+             "against the 5.50% hurdle. Hold funding.")
+st.caption("DUOL uses June 30 financials, August month-end beta inputs, and September 1 discount-rate "
+           "inputs corroborated October 16. ETF adjusted closes end September 30 and were retrieved "
+           "October 22. Forward and operational evidence use the November 19 replay boundary.")
+try:
+    default_review = review(fixed, evidence["funds"])
+except (OSError, ValueError, KeyError, TypeError, IndexError) as error:
+    st.warning(f"Keep the ETF-only paper pilot. DUOL evidence blocked: {error}")
+else:
+    st.markdown(valuation_summary(default_review))
+    st.write(f"**Default committee action:** {default_review['action']} "
+             f"DUOL is blocked because {default_review['reason']}")
+    st.caption("Stress marks DUOL to the Low-case value with other holdings held flat. "
+               "Any DUOL weight comes from VT. SGOV and the scholarship payment funding remain unchanged.")
+    terms = confirmed_terms()
+    if terms is not None:
+        illustrative = review(fixed, evidence["funds"], **terms)
+        st.write(f"**Illustrative action:** {illustrative['action']} {illustrative['reason']}")
+        candidate = illustrative["candidate"]
+        if candidate:
+            st.markdown(candidate_summary(candidate))
+            st.table([
+                {"Allocation": "ETF-only baseline",
+                 **{ticker: f"{weight:.4%}" for ticker, weight in zip(TICKERS, fixed)}, "DUOL": "0.0000%"},
+                {"Allocation": "Illustrative paper candidate",
+                 **{ticker: f"{weight:.4%}" for ticker, weight in candidate["weights"].items()}},
+            ])
+            st.write(f"Eligible reserves: {historical['reserve']:.2%}. "
+                     f"Aggregate issuer screen: {candidate['issuer']['status']}.")
+            st.write("**Unresolved for the amended allocation:** " + ", ".join(UNRESOLVED) + ".")

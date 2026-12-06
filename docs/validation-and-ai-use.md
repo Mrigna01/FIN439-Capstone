@@ -1,6 +1,26 @@
 # Validation and AI use
 
-## Data and decision boundary
+## Capstone manual AI run
+
+On December 5, 2026 (Eastern time), I used ChatGPT through the manual fallback to extract terms from the fictional DUOL amendment. Purdue GenAI Studio API credentials were unavailable for this run. I did not record a specific ChatGPT model version. I pasted the actual JSON into the app, which checked the terms against the source and held sizing until I confirmed them. [Exact prompt](ai-amendment-evidence-template.md#exact-prompt-sent) · [Original ChatGPT response](ai-amendment-evidence-template.md#actual-response-received)
+
+I checked whether the extracted 25 bp loss budget applied to the DUOL position or to the whole portfolio. The source says “25 basis points of total portfolio NAV,” which supports the extracted value of `25` and the unit `bp_nav`. I accepted the extraction as returned and confirmed it against the source in the app. [Source passage and student check](ai-amendment-evidence-template.md#relevant-source-passage)
+
+After confirmation, the app sized the hypothetical allocation at **1.0606% DUOL** for committee paper review, funded from VT. The **25 bp NAV-loss budget** bound, equivalent to **$2,500** on $1 million of NAV. The ETF-only baseline was 75% SGOV and 25% VT. The illustrative candidate held 75% SGOV, 23.9394% VT, and 1.0606% DUOL. Funding and trades remained prohibited under the fictional amendment. [Confirmed app result](manual-ai-result.png)
+
+## Capstone routine verification
+
+The previously executed capstone suite passed 34 tests on Python 3.13.18. Handwritten fixtures exercised the confirmation gate, rejected unsupported or contradictory inputs, and covered the API failure path with a mocked client. The offline sizing report used fixed illustrative terms. [Routine tests](../tests/test_amendment.py) · [Fixture](../tests/fixtures/amendment-extraction.json) · [Offline sizing report](../data/amendment-output.md)
+
+## Capstone Locked Changed-Input Record
+
+Pending the student-owned AI-off prediction, GitHub lock, and run. [Blank template and handoff](locked-changed-input-handoff.md)
+
+## Evidence inherited from Project 2
+
+The sections below document the original ETF project, including its earlier cost experiment, cold run, and AI use. The capstone uses the November 19 evidence replay for the amendment review. [Project 2 source commit](https://github.com/Mrigna01/FIN439-Campus-Reserve/commit/463184effb38276722e7e81398e39d625860256c)
+
+### Data and decision boundary
 
 The fictional case decision is dated November 17, 2026. The frozen [CSV](../prices.csv) has 61 aligned USD observations per fund from September 30, 2021 to September 30, 2026. The [archive metadata](../data/prices_source.json) records October 22, 2026 at 19:41:10 UTC as retrieval time and preserves the source query URLs and per-fund records. The loader compares each CSV value and trading date against both the combined source rows and ticker-specific metadata. It rejects gaps, duplicates, nonpositive or nonfinite prices, unexpected funds and zero sample variation. There is no filling, interpolation or live refresh.
 
@@ -17,18 +37,20 @@ The 2.50% inflation input is inherited from the lab and isolates portfolio effec
 
 As a cross-check, the U.S. Treasury's September 30, 2026 coupon-equivalent yield for a 13-week bill was 4.13%. That is a relevant reinvestment reference for SGOV's short maturity, with a different measurement basis than its 3.72% five-year historical fund estimate. The October 14 BLS release reported September 12-month CPI-U inflation of 3.7%, above the 2.50% case input. That realized reading is not a five-year inflation expectation. The comparisons explain why the modeled hurdle and historical returns should be reviewed before allocating capital. Neither source feeds the optimizer. [Treasury September 2026 bill rates](https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?field_tdr_date_value_month=202609&type=daily_treasury_bill_rates) · [BLS September CPI release](https://www.bls.gov/news.release/archives/cpi_10142026.htm)
 
-## Point-in-time data card
+### Point-in-time data card
 
 - **Feature and source.** Real VT USD adjusted-close ratio over 12 months, less one, from the same archived Yahoo snapshot. It is a total-return proxy.
 - **Observation and availability.** September 30, 2025 to September 30, 2026. The archived series was verified available October 22, 2026 at 19:41:10 UTC. The date-based gate treats October 22 as an end-of-day cutoff, 22 calendar days after the last observation. No earlier availability is assumed.
 - **Cutoff and missing values.** At the November 17 cutoff, the signal is 16.45%. Before archive availability, the app refuses to evaluate the price vintage; fewer than 13 observations produce no signal. Missing, malformed or misaligned data stop evaluation.
 - **Decision role.** Positive trend allows the paper recommendation to proceed if modeled rules pass. A nonpositive or missing trend puts the decision on hold. This simple review gate is a case design choice. It has no role in the optimizer or return forecasts. The single vintage cannot establish how provider-adjusted history looked on earlier dates, a predictive edge, or an investable backtest.
 
-## Stress evidence
+### Stress evidence
 
 The [generated report](../data/decision-output.md) uses the same engine as the app. One change at a time is applied to the 60-return, 10 bp, 4%-reserve case. The fixed check answers whether the original pilot survives; the fresh search answers whether a different five-point allocation qualifies. Lower VT estimates and higher costs separately fail the original mix. The 36-return window keeps the original feasible and changes the lowest-risk weights. The 80% reserve stress has no feasible result. Five-day liquidity, account permissions, and annual cumulative turnover remain unestablished across the scenarios.
 
-## Locked Changed-Input Record
+<a id="locked-changed-input-record"></a>
+
+### Project 2 Locked Changed-Input Record
 Authored at (UTC): 2026-11-19T22:23:08Z 
 
 Input change:
@@ -51,7 +73,7 @@ I wrote this prediction with AI off and committed it before running the 17 bp sc
 Prediction snapshot:
 https://github.com/Mrigna01/FIN439-Campus-Reserve/commit/27d745222fe4b6c37c0058303c4ae071a6f1e398
 
-### Actual results and comparison
+#### Actual results and comparison
 
 Execution timestamp recorded before run (UTC): 2026-11-19T22:41:22Z
 Elapsed time: 0.073 seconds
@@ -86,7 +108,7 @@ Evidence:
 [Actual experiment output](../data/locked-cost-result.md)
 [Default baseline](../data/decision-output.md)
 
-## Execution and cold run
+### Execution and cold run
 
 On November 17, 2026, my partner ran an authenticated fresh clone of [the app evidence commit](https://github.com/Mrigna01/FIN439-Campus-Reserve/commit/932aab6a1d71fe7de4fd93e05a998ab4f4e66306) in a disposable folder on macOS ARM64. Python 3.13.18 and Streamlit 1.67.0 were used. The clean run found no setup failure. It tested the README procedure with the supported interpreter on PATH.
 
@@ -102,7 +124,7 @@ On November 17, 2026, my partner ran an authenticated fresh clone of [the app ev
 
 The earlier development run caught Streamlit resolving the test script path relative to the test file. Resolving the app path from the project root fixed it. The fresh run covered exact cost and reserve boundaries, the two baseline failures, weight validity, a hand-worked covariance example, bad price inputs, exclusion before vintage availability, an infeasible reserve floor, and report/app agreement on decision numbers.
 
-## Operational mandate evidence (November 19, 2026)
+### Operational mandate evidence (November 19, 2026)
 
 The [Campus mandate](https://github.com/Mrigna01/FIN439Project2/blob/15a6d0a3dd1bf883e264aa1d3a0f18596ad5c03b/lab13.md#project-2--own-client-mandate) specifies $10,000 quarterly, cash or daily-liquid government securities for reserves, at least 90% redeemable within five business days, an 8% aggregate company cap with cash, U.S. Treasury and diversified-fund exemptions, and annual rebalancing with approval when annual turnover is above 25%. It supplies neither actual dates nor actual account holdings, orders or permissions.
 
@@ -114,13 +136,13 @@ Before funding, confirm the scholarship calendar, available balances and custodi
 
 Local automated verification in the original lab virtual environment passed all 10 pre-change tests and all 17 post-change tests. The expanded suite exercised cash timing and sale losses, incomplete issuer mapping, the exact turnover boundary and changes to the Streamlit controls. The generated default report matched the saved report byte for byte.
 
-## Forward assumptions (November 19, 2026)
+### Forward assumptions (November 19, 2026)
 
 The [source record](../data/forward-assumptions.json) and [separate forward report](../data/forward-output.md) distinguish the input vintages, publication information, retrieval and analysis dates. Invesco’s USD arithmetic index total returns are used as nominal before-fund-expense proxies. The inputs deduct the provider expense ratios once. SGOV and SCHR use the older nearer-term-maturity index categories, while USIG and VT use the newer broad corporate and global equity estimates. The November 18 bill yield and dated fund yields are cross-checks. The optimizer uses historical ETF covariance and retains the 2.50% case inflation assumption and 5.50% net annual screen. A modeled pass cannot demonstrate rolling five-year CPI + 3% performance.
 
 The base retains 10 bp of recurring additional annual costs. The 0 and 30 bp scenarios bracket that assumption. Schwab’s April 2026 retail pricing guide informs the commission illustration. The separate 5–20 bp spread/slippage range is an analyst assumption per dollar traded and is excluded from annual returns. Custody, advisory fees, execution and account terms remain unverified. The November 17 signal is displayed only as historical evidence. The forward screen holds funding pending updated monitoring and resolution of operational checks.
 
-## Material AI uses
+### Material AI uses
 
 | Date | Tool and exposed information | Use and disposition | Check |
 |---|---|---|---|

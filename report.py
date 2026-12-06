@@ -3,6 +3,7 @@
 import argparse
 from dataclasses import replace
 
+from amendment import UNRESOLVED, candidate_summary, review, valuation_summary
 from campus import DEFAULT, TICKERS, load_snapshot, run, stress_action, stress_results
 from forward import FORWARD_LABEL, forward_detail, forward_stresses, load_forward, run_forward
 from operations import RULES, load_evidence, markdown_table, operational_detail
@@ -108,13 +109,47 @@ def render(inputs=DEFAULT, include_stress=True, *, forward=False):
     return "\n".join(lines) + "\n"
 
 
+def render_amendment():
+    snapshot = load_snapshot()
+    evidence = load_evidence()
+    baseline = run(snapshot=snapshot, evidence=evidence)["mixes"]["Constrained"]
+    weights = baseline["weights"]
+    forward = run_forward(load_forward(), fixed_weights=weights, snapshot=snapshot, evidence=evidence)
+    default = review(weights, evidence["funds"])
+    example = review(weights, evidence["funds"], authority=True, position_cap=.02, loss_budget=.0025)
+    candidate = example["candidate"]
+    return "\n\n".join([
+        "# DUOL Amendment Review",
+        "Offline sizing verification using fixed illustrative inputs. No model response was used.",
+        historical_comparison(baseline),
+        f"The fixed ETF pilot screens at {forward['mixes']['Original weights']['net']:.2%} net "
+        "on November 19 forward inputs against the 5.50% hurdle. Hold funding.",
+        valuation_summary(default),
+        f"**Default:** {default['action']} DUOL is blocked because {default['reason']}",
+        "**Illustrative terms only.** Hypothetical authority on, 2% direct-position cap "
+        "and 25 bp NAV-loss budget.",
+        f"**Illustrative action:** {example['action']} {example['reason']}",
+        candidate_summary(candidate),
+        markdown_table(["Allocation", *TICKERS, "DUOL"], [
+            ["Historical ETF pilot", *[f"{w:.4%}" for w in weights], "0.0000%"],
+            ["Illustrative candidate", *[f"{w:.4%}" for w in candidate["weights"].values()]],
+        ]),
+        f"Eligible reserves remain {baseline['reserve']:.2%}. DUOL is outside scholarship payment funding. "
+        f"Aggregate issuer screen: {candidate['issuer']['status']}.",
+        "**Unresolved for the amended allocation:** " + ", ".join(UNRESOLVED) + ".",
+    ]) + "\n"
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     modes = parser.add_mutually_exclusive_group()
     modes.add_argument("--cost-bp", type=float, help="Run one historical cost scenario with the original weights alongside it.")
     modes.add_argument("--forward", action="store_true", help="Render the saved forward-assumptions scenario.")
+    modes.add_argument("--amendment", action="store_true", help="Render the frozen DUOL review.")
     args = parser.parse_args()
-    if args.cost_bp is not None:
+    if args.amendment:
+        print(render_amendment(), end="")
+    elif args.cost_bp is not None:
         print(render(replace(DEFAULT, cost_bp=args.cost_bp), False), end="")
     else:
         print(render(forward=args.forward), end="")
