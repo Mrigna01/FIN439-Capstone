@@ -14,7 +14,7 @@ On December 6, 2026, at 02:21:24 UTC, one call to Purdue GenAI Studio using the 
 
 ## Separate restriction-review case
 
-The new fictional case asks the model to interpret the additional payment-impact language and propose a question for a human reviewer. Purdue GenAI Studio’s retained response identifies the treasurer’s judgment and the insufficiency of an informal investment-team assurance. The guard verifies JSON shape, bounds on text length and an exact source match. If the model quotes the full source verbatim, the app shows the exact additional passage alongside the unverified interpretation and question. It blocks sizing for that case because the judgment is unresolved. The app has no control to clear that restriction. The original prompt, source, confirmation path and deterministic sizing are preserved. [Exact Purdue prompt and response, guard disposition, and pending student review](ai-restriction-review.md)
+The new fictional case asks the model to interpret the additional payment-impact language and propose a question for a human reviewer. Purdue GenAI Studio’s retained response identifies the treasurer’s judgment and the insufficiency of an informal investment-team assurance. The guard verifies JSON shape, bounds on text length and an exact source match. If the model quotes the full source verbatim, the app shows the exact additional passage alongside the unverified interpretation and question. It blocks sizing for that case because the judgment is unresolved. The app has no control to clear that restriction. The original prompt, source, confirmation path and deterministic sizing are preserved. [Exact Purdue prompt and response, guard disposition, and student source check](ai-restriction-review.md)
 
 ## Capstone AI use and disposition
 
@@ -23,7 +23,7 @@ The new fictional case asks the model to interpret the additional payment-impact
 | December 5–6, 2026 | Codex assisted repository review, integration, validation, test fixtures, and drafting. Model version is unrecorded here. | Routine deterministic tests and evidence reconciliation checked the work. The locked prediction was student-authored with AI closed. The student approved both committee recommendations. |
 | December 5, 2026, Eastern | ChatGPT through Manual fallback extracted the fictional amendment. No specific model version was recorded. | I checked the whole-portfolio NAV denominator and accepted the response as returned. |
 | December 6, 2026, UTC | Purdue GenAI Studio ran a separate API extraction smoke check. | The response passed the guard. It was not used in sizing or in the locked run. |
-| December 6, 2026, UTC | Purdue GenAI Studio (`gpt-oss:120b`) interpreted a separate treasurer restriction. | The full-source quote matched verbatim and the app displayed the relevant clause with the model’s question. Sizing was blocked. Student interpretation review is pending. |
+| December 6, 2026, UTC | Purdue GenAI Studio (`gpt-oss:120b`) interpreted a separate treasurer restriction. | The full-source quote matched verbatim and the app displayed the relevant clause with the model’s question. Sizing was blocked. The student agreed with the treasurer’s role and rephrased the question to ask whether the allocation could affect the next payment. |
 
 ## Capstone routine verification
 
@@ -80,7 +80,7 @@ The result supports the stated directions and approximate magnitudes. The baseli
 | Priority | Failure mode and decision impact | Decisive test and status | Response and owner |
 |---:|---|---|---|
 | 1 | DUOL quote/date basis, stale valuation, or wrong scenario distorts downside and the sizing limit. | Adjusted-quote rejection and frozen output reproduction verified. A funded review would require independently refreshed matched-date sources and sensitivity checks. | Analyst blocks the candidate on mismatch and refreshes evidence before any new mandate decision. |
-| 2 | Misread amendment terms, stale confirmation or an unresolved restriction permits a paper proposal that should stay blocked. | Fixtures cover source/units/authority errors and case switching. Genuine restriction replay displayed a blocked result. Student interpretation check remains pending. | Analyst compares the quoted clause and model interpretation. Treasurer owns payment-impact judgment. Committee owns any new authority. |
+| 2 | Misread amendment terms, stale confirmation or an unresolved restriction permits a paper proposal that should stay blocked. | Fixtures cover source/units/authority errors and case switching. Genuine restriction replay displayed a blocked result. The student checked the interpretation and narrowed the question to possible payment impact. | Analyst compares the quoted clause and model interpretation. Treasurer owns payment-impact judgment. Committee owns any new authority. |
 | 3 | A modeled allocation is mistaken for evidence of funding readiness. | Forward shortfall verified. Five-day liquidity, payout readiness, permissions, cumulative turnover and amended annual return require actual evidence. | Treasurer reconciles dates, balances, permitted orders and costs. Committee maintains funding hold until these checks and the forward hurdle are resolved. |
 
 ## Evidence inherited from Project 2

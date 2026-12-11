@@ -50,8 +50,10 @@ The model identified two decision-relevant details: the treasurer must judge the
 
 The original strict quote check rejected the retained response because it quoted the full amendment. The final guard accepts an exact match of either the additional passage or the full source. It displays only the verified additional passage and leaves the raw response intact. An earlier response also failed the strict quote check and was not retained. A later request with the clarified prompt returned an unsuccessful status. Its provider response and status code were not retained. The recorded genuine response above reproduced in the final app via Manual fallback without calling the provider again.
 
-The model’s wording “formally judged” and “will not affect” is stronger than the source’s instruction to use the treasurer’s judgment about whether the payment “could be affected.” That distinction remains for the student to check. The app treats the interpretation and question as suggestions. It supplies no confirmation button and blocks sizing while the case is unresolved. No student challenge or disposition of this new output has been recorded.
+## Student source check
 
-## Student review before recording
+I agreed that the treasurer should review the possible impact on the next scholarship payment. I would rephrase the AI’s question to:
 
-Check whether the model’s question adds a requirement that the source does not state. Record your own disposition here after comparing it with the passage.
+> Has the treasurer assessed whether the proposed allocation could affect the next scholarship payment?
+
+That keeps the question within what the clause requires. The treasurer’s assessment remains unresolved, so the app continues to block sizing in this case.
