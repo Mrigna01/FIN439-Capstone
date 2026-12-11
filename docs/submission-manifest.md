@@ -29,6 +29,6 @@ This manifest indexes the capstone submission package and the published locked e
 
 ## Submission status
 
-The repository includes the written package, video links, corrected transcripts, verified runtimes, and evidence timestamps. YouTube captions were unavailable in the checked player. Brightspace receipt status is unverified in GitHub.
+The repository includes the written package, video links, corrected transcripts, verified runtimes, and evidence timestamps.
 
 [Official capstone brief](https://github.com/CinderZhang/FIN43900-Fall2026/blob/ba2bc0d/projects/capstone-integrated-financial-analysis-system.md) · [Checklist](https://github.com/CinderZhang/FIN43900-Fall2026/blob/ba2bc0d/projects/major-project-student-checklist.md) · [Week 16 guidance](https://github.com/CinderZhang/FIN43900-Fall2026/blob/ba2bc0d/lessons/week-16/capstone-submission-week.md)
