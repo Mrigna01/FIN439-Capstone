@@ -1,0 +1,17 @@
+FIN 439 Capstone — Video 2 — Technical Walkthrough — From DUOL Valuation to Position Size
+https://youtu.be/sFltNCs30hw
+
+Transcript cleaned from the supplied automatic captions. Timestamps are approximate.
+
+[0:02] I used Codex to integrate my prior projects and build and test the app. I used ChatGPT for the original manual amendment extraction and Purdue GenAI Studio for a separate restriction review. The analysis and decision are mine. This is for education, not investment advice.
+[0:19] The README shows how to install the dependencies and start the app locally with Streamlit. The result on screen uses the saved ChatGPT response through Manual fallback. The app checks the extracted terms against the source and waits for my confirmation before it calculates a position size.
+[0:36] The sizing calculation connects my two previous projects. The Duolingo valuation model gives a Low-case value of $114.20 per share. The reference price is the September 21 unadjusted close of $149.42. That gives a modeled downside of 23.57%.
+[0:58] The ETF portfolio uses adjusted monthly prices for its historical return estimates. The app takes the smallest of three limits: the VT weight available to replace, the 2% direct position cap, and the position size allowed by the portfolio loss budget.
+[1:16] The loss budget is 25 basis points of the entire portfolio. Dividing that by the modeled downside gives about 1.0606% of the portfolio. That is the tightest limit. The allocation comes out of VT and SGOV stays at 75%.
+[1:38] On the left is a function that passes the valuation result into the portfolio rule. It checks the reference price and calculates how much Duolingo fits within the portfolio limits. I tested that connection by giving it an adjusted quote where the rule requires an unadjusted close. The app blocked Duolingo sizing and kept the ETF decision available.
+[2:04] The AI review is a separate step in that workflow. For the original amendment, the guard checks the quoted text, the numbers, and the units. In the treasurer case, the model suggests a question for the reviewer. The app verifies the source quote and leaves sizing blocked while the treasurer's assessment is unresolved.
+[2:21] On the right is my locked changed-input test. I wrote the prediction with AI closed and committed it to GitHub before I ran the change. I changed one input, the 2030 gross-margin assumption, from 74% to 72%. I kept the reference quote, portfolio settings, and amendment fixed.
+[2:37] The Low-case value fell from $114.20 to $106.33. Modeled downside rose to 28.84%.
+[2:53] With the same 25-basis-point loss budget, the maximum paper weight fell from 1.0606% to 0.8668%. The action stayed at paper review because the smaller candidate still fit the loss budget and passed the modeled issuer screen.
+[3:08] This test shows how a change in a corporate assumption affects position size. The amended portfolio's return, liquidity, permissions, and turnover still need verification.
+[3:27] The fixed ETF pilot also screens at 4.12% on forward assumptions, below the 5.50% hurdle. That supports using the app for supervised paper review while keeping funding on hold.

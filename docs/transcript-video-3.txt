@@ -1,0 +1,20 @@
+FIN 439 Capstone — Video 3 — Investment Committee Recommendation for the Scholarship Reserve
+https://youtu.be/MXxZBqD3GIY
+
+Transcript cleaned from the supplied automatic captions. Timestamps are approximate.
+
+[0:01] I used Codex to integrate and test the app. I used ChatGPT to extract the original fictional amendment terms and Purdue GenAI Studio to review a separate treasurer restriction. The analysis and decision are mine. This is for education, not investment advice.
+[0:16] I have two requests for the committee. First, retain the 75% SGOV and 25% VT ETF-only paper pilot and keep funding on hold. Second, approve this tool for supervised paper review.
+[0:34] The historical screen estimates a 5.66% net annual return, with 75% of the portfolio in reserve-eligible holdings. For a funding decision, I would put more weight on the forward estimate. Under those assumptions, the same portfolio screens at 4.12% net against a 5.50% hurdle. That shortfall is why I recommend keeping the portfolio on paper while we verify the return case and scholarship payment readiness.
+[1:18] The fictional amendment gives us a separate candidate to review. It caps a direct Duolingo position at 2% of the portfolio and limits the modeled loss to 25 basis points of total portfolio value. I checked the terms against the amendment and will confirm them now.
+[1:33] The Low-case Duolingo valuation is $114.20, compared with the reference close of $149.42. That implies a 23.57% mark-down in this scenario.
+[1:59] At that downside, the loss budget sets the maximum Duolingo weight at about 1.06% of the portfolio, below the 2% position cap.
+[2:11] You can see where the weight comes from. VT falls from 25% to about 23.94%. Duolingo takes the difference and SGOV stays at 75%.
+[2:25] At that paper weight, the modeled loss is $2,500 on the fictional $1 million portfolio. The candidate is for paper review only. Funding and trades remain on hold.
+[2:40] I tested how the recommendation would respond if Duolingo's 2030 gross-margin assumption fell from 74% to 72%. I committed my prediction before running the change and held the other inputs fixed.
+[2:49] The Low-case value fell to $106.33 and the modeled downside rose to 28.84%.
+[3:01] The maximum Duolingo weight fell from 1.066% [the locked result records the baseline as 1.0606%] to 0.8668%.
+[3:09] The modeled portfolio loss stayed at $2,500 because the app reduced the position size to fit the same loss budget. The smaller position still passed the modeled issuer screen, so the action stayed at paper review.
+[3:23] I would revisit funding when updated return and cost estimates support the 5.50% hurdle and the treasurer verifies payment readiness, liquidity, account permissions, and turnover. Any funded Duolingo proposal would also need actual mandate authority, a current valuation and quote, and approved sizing limits.
+[3:47] For the system itself, I recommend supervised paper review, with a human checking the source before confirming the terms. I would pause use if the app failed to reproduce the results, accepted contradictory inputs, or relied on stale evidence for a current decision.
+[4:03] My request is to keep the ETF-only pilot on paper with funding on hold and approve the tool for supervised paper review.

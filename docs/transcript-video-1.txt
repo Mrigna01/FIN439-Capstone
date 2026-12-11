@@ -1,0 +1,17 @@
+FIN 439 Capstone — Video 1 — Building and Checking the AI Amendment Review
+https://youtu.be/d4SW4U2d4ew
+
+Transcript cleaned from the supplied automatic captions. Timestamps are approximate.
+
+[0:03] I used Codex to integrate my prior projects and build and test the app. I used ChatGPT for the original manual amendment extraction and Purdue GenAI Studio for a separate restriction review.
+[0:15] The analysis and decision are mine. This project is for education, not investment advice. My capstone connects my Duolingo valuation from Project 1 with my scholarship reserve portfolio from Project 2. The question is how much Duolingo the committee could consider on paper under a fictional amendment. The starting recommendation is the ETF-only paper pilot with funding on hold.
+[0:57] For the original case, I gave ChatGPT the fictional amendment and asked it to extract the terms and quote the source.
+[1:04] I'm replaying the saved response here.
+[1:07] The term I checked was the 25-basis-point loss budget. I wanted to make sure it applied to the entire portfolio. The source says 25 basis points of total portfolio NAV, so I accepted that extraction. The app shows the source quote and waits for my confirmation before it sizes the position.
+[1:30] After I confirm, the app calculates a maximum paper weight of 1.0606%. On a $1 million portfolio, the modeled loss at that weight is $2,500. The action is to bring the candidate to the committee for paper review. Funding stays on hold.
+[1:57] I added a second case to test whether AI could help interpret a restriction written in ordinary language. The amendment asks for the treasurer's judgment about possible harm to the next scholarship payment. It also says informal assurance from the investment team is insufficient.
+[2:15] I'm replaying a genuine saved Purdue GenAI Studio response. The model correctly identified the treasurer as the person who has to assess the payment risk. Its question asked whether the treasurer had formally judged that the allocation would not affect the payment. I thought that wording added a formal requirement and more certainty than the clause calls for.
+[2:48] I revised the question to “Has the treasurer assessed whether the proposed allocation could affect the next scholarship payment?” That keeps the question within what the clause requires. The app verifies the source quote and checks the response format. The interpretation still needs human review. The treasurer's judgment is unresolved in this case, so the app keeps sizing blocked and preserves the ETF baseline.
+[3:23] Codex helped build and test the workflow. ChatGPT extracted the original terms, and Purdue GenAI Studio helped identify a question the reviewer needed to resolve. My job was to check those outputs against the amendment before relying on them.
+[3:38] My financial recommendation is to keep the 75% SGOV and 25% VT ETF-only paper pilot and hold funding.
+[3:45] My separate system recommendation is to approve the app for supervised paper review.

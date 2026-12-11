@@ -12,20 +12,20 @@ GitHub main already contains the written package and locked evidence. This revis
 | 6 | Validation and AI use | [Validation record](https://github.com/Mrigna01/FIN439-Capstone/blob/main/docs/validation-and-ai-use.md) · [Locked evidence commit](https://github.com/Mrigna01/FIN439-Capstone/commit/1d5c4443fdc8dc9647237946e07ba6880dc478a4) | Published on main. Includes the Week 15 validation tables. |
 | 7 | Launch-post draft | [Launch-post draft](https://github.com/Mrigna01/FIN439-Capstone/blob/main/docs/launch-post.md) | Draft published on main. External publication is optional. |
 | 8 | Load-bearing AI component | [`amendment_ai.py::request_extraction()`](https://github.com/Mrigna01/FIN439-Capstone/blob/1d5c4443fdc8dc9647237946e07ba6880dc478a4/amendment_ai.py#L68) · [Validation guard](https://github.com/Mrigna01/FIN439-Capstone/blob/1d5c4443fdc8dc9647237946e07ba6880dc478a4/amendment_ai.py#L105) · [Confirmation gate](https://github.com/Mrigna01/FIN439-Capstone/blob/1d5c4443fdc8dc9647237946e07ba6880dc478a4/amendment_ai_ui.py#L8) · [Manual evidence](https://github.com/Mrigna01/FIN439-Capstone/blob/1d5c4443fdc8dc9647237946e07ba6880dc478a4/docs/ai-amendment-evidence-template.md) · [Restriction case guard](https://github.com/Mrigna01/FIN439-Capstone/blob/main/amendment_review_case.py#L33) · [Restriction review evidence](https://github.com/Mrigna01/FIN439-Capstone/blob/main/docs/ai-restriction-review.md) · [Guard tests](https://github.com/Mrigna01/FIN439-Capstone/blob/1d5c4443fdc8dc9647237946e07ba6880dc478a4/tests/test_amendment.py) | Original and restriction cases published. Student source check completed. |
-| 9 | Video 1 — Building with AI | YouTube link pending | ≤6:00. Face on camera. |
-| 10 | Transcript 1 | [Planned GitHub destination](https://github.com/Mrigna01/FIN439-Capstone/blob/main/docs/transcript-video-1.txt) | Pending recording and caption review |
-| 11 | Video 2 — Technical overview | YouTube link pending | ≤10:00. Face on camera. |
-| 12 | Transcript 2 | [Planned GitHub destination](https://github.com/Mrigna01/FIN439-Capstone/blob/main/docs/transcript-video-2.txt) | Pending recording and caption review |
-| 13 | Video 3 — Committee presentation | YouTube link pending | ≤8:00. Face on camera. Open with the app running. |
-| 14 | Transcript 3 | [Planned GitHub destination](https://github.com/Mrigna01/FIN439-Capstone/blob/main/docs/transcript-video-3.txt) | Pending recording and caption review |
+| 9 | Video 1 — Building with AI | [YouTube](https://youtu.be/d4SW4U2d4ew) | ≤6:00. Face on camera. |
+| 10 | Transcript 1 | [Corrected transcript](https://github.com/Mrigna01/FIN439-Capstone/blob/main/docs/transcript-video-1.txt) | Caption text cleaned from the supplied transcript |
+| 11 | Video 2 — Technical overview | [YouTube](https://youtu.be/sFltNCs30hw) | ≤10:00. Face on camera. |
+| 12 | Transcript 2 | [Corrected transcript](https://github.com/Mrigna01/FIN439-Capstone/blob/main/docs/transcript-video-2.txt) | Caption text cleaned from the supplied transcript |
+| 13 | Video 3 — Committee presentation | [YouTube](https://youtu.be/MXxZBqD3GIY) | ≤8:00. Face on camera. Open with the app running. |
+| 14 | Transcript 3 | [Corrected transcript](https://github.com/Mrigna01/FIN439-Capstone/blob/main/docs/transcript-video-3.txt) | Caption text cleaned from the supplied transcript |
 
-## Video index to complete after recording
+## Video evidence index
 
-| Video | Proposed YouTube title | Final duration | Final evidence timestamps | Access check |
+| Video | Proposed YouTube title | Duration evidence | Final evidence timestamps | Access check |
 |---|---|---|---|---|
-| 1 | FIN 439 Capstone — Building and Checking the AI Review | Pending | Pending — reuse, source challenge, disposition | Pending |
-| 2 | FIN 439 Capstone — From DUOL Valuation to Position Size | Pending | Pending — inputs, sizing, guard, locked test | Pending |
-| 3 | FIN 439 Capstone — Scholarship Reserve Committee Recommendation | Pending | Pending — running app, both recommendations, reversal triggers | Pending |
+| 1 | FIN 439 Capstone — Building and Checking the AI Amendment Review | Last supplied cue 3:45. Exact runtime pending. | 0:03 AI disclosure and integration · 0:57 original extraction · 1:07 NAV-budget source check · 1:57 treasurer restriction · 2:23 challenge · 2:48 revised question · 3:38 recommendations | Playback and captions pending verification |
+| 2 | FIN 439 Capstone — Technical Walkthrough — From DUOL Valuation to Position Size | Last supplied cue 3:27. Exact runtime pending. | 0:02 AI disclosure · 0:19 setup and fallback · 0:36 valuation inputs · 0:58 sizing limits · 1:38 cross-component test · 2:21 locked test · 3:17 limitations | Playback and captions pending verification |
+| 3 | FIN 439 Capstone — Investment Committee Recommendation for the Scholarship Reserve | Last supplied cue 4:11. Exact runtime pending. | 0:01 AI disclosure · 0:16 committee requests · 0:34 return hurdle · 1:18 amendment · 1:59 sizing · 2:40 locked stress · 3:23 reconsideration conditions · 4:03 closing request | Playback and captions pending verification |
 
 ## Submission checks
 
