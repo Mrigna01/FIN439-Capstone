@@ -40,7 +40,7 @@ The archived VT signal applies to the November 17 historical case. Current monit
 | Volatility | 0.50% | 5.41% | 7.86% | 14.92% |
 
 | Mix | SGOV | SCHR | USIG | VT | Return before extra cost | Net return | Volatility | Eligible reserve | Verdict |
-|---|---:|---:|---:|---:|---:|---:|---:|---|
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---|
 | Equal weight | 25% | 25% | 25% | 25% | 5.04% | 4.94% | 6.51% | 50.00% | Fails modeled checks |
 | 60/40 benchmark | 0% | 0% | 40% | 60% | 6.75% | 6.65% | 11.59% | 0.00% | Fails modeled checks |
 | Constrained | 10% | 0% | 75% | 15% | 5.61% | 5.51% | 7.79% | 10.00% | Passes modeled checks |

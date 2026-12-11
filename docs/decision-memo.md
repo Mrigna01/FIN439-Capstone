@@ -8,9 +8,13 @@ The analysis and the decision are mine. This project is for education, not inves
 
 **Decision scope:** Fictional $1 million reserve, frozen November 19, 2026 evidence replay
 
+The reserve size, seven-year horizon, $10,000 quarterly payout, and CPI-plus-3% objective were student-selected assumptions for the fictional Project 2 client. The $1 million scale makes NAV limits easy to translate into dollars. The quarterly payout represents $40,000 per year, or 4% of starting NAV. Seven years gives the case a multi-year planning horizon, and CPI plus 3% represents the real-growth objective. These are classroom design choices. [Original case mandate](https://github.com/Mrigna01/FIN439Project2/blob/15a6d0a3dd1bf883e264aa1d3a0f18596ad5c03b/lab13.md#project-2--own-client-mandate)
+
 ## 1. Financial action — retain the ETF-only paper pilot and hold funding
 
 Keep the **75% SGOV / 25% VT** paper pilot and keep DUOL outside scholarship payment funding. The historical model estimates **5.66% net** with **75% eligible reserves**. The fixed allocation’s forward estimate is **4.12% net**, below the **5.50% annual screen**. That screen approximates the rolling five-year CPI-plus-3% objective. The committee should retain the paper baseline and keep funding on hold while the return case and payment readiness are evaluated. [ETF historical and scholarship checks](../data/decision-output.md) · [Forward screen](../data/forward-output.md)
+
+The forward optimizer selects 10% SGOV, 75% USIG, and 15% VT at 5.51% modeled net. That mix falls outside the historical 70–90% SGOV monitoring range and has a materially different credit exposure. The historical range is a monitoring reference for the paper pilot. Raising the illustrative inflation input from 2.50% to 3.70% raises the CPI-plus-3% hurdle from 5.50% to 6.70%. Holding the nominal forward estimates fixed, the paper pilot misses by 2.58 percentage points and the forward-selected mix misses by 1.19 points. This sensitivity re-screens the two reported portfolios at the higher hurdle. The funding hold still applies. [Forward portfolios](../data/forward-output.md)
 
 Under the **fictional** amendment, validated and source-confirmed terms allow a hypothetical candidate to be brought for paper review. The DUOL Low-case value is **$114.20** against the **$149.42** September 21 unadjusted close, or **23.57%** downside. The illustrative 2% direct cap is looser than the **25 bp** budget on total portfolio NAV. The result is **1.0606% DUOL**, funded from VT, leaving **23.9394% VT** and **75% SGOV**. The stress uses **25.00 bp ($2,500)**. It marks DUOL to its Low-case value with other holdings held flat. [Confirmed manual run](ai-amendment-evidence-template.md) · [Sizing output](../data/amendment-output.md)
 

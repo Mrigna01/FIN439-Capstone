@@ -13,7 +13,7 @@ VT trailing 12-month signal 16.45% (2025-09-30 to 2026-09-30), archive available
 | Volatility | 0.50% | 5.41% | 7.86% | 14.92% |
 
 | Mix | SGOV | SCHR | USIG | VT | Return before extra cost | Net return | Volatility | Eligible reserve | Verdict |
-|---|---:|---:|---:|---:|---:|---:|---:|---|
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---|
 | Equal weight | 25% | 25% | 25% | 25% | 3.86% | 3.76% | 6.51% | 50.00% | Fails modeled checks |
 | 60/40 benchmark | 0% | 0% | 40% | 60% | 7.18% | 7.08% | 11.59% | 0.00% | Fails modeled checks |
 | Constrained | 75% | 0% | 0% | 25% | 5.76% | 5.66% | 3.82% | 75.00% | Passes modeled checks |

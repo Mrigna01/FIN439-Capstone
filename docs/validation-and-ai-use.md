@@ -25,6 +25,20 @@ The new fictional case asks the model to interpret the additional payment-impact
 | December 6, 2026, UTC | Purdue GenAI Studio ran a separate API extraction smoke check. | The response passed the guard. It was not used in sizing or in the locked run. |
 | December 6, 2026, UTC | Purdue GenAI Studio (`gpt-oss:120b`) interpreted a separate treasurer restriction. | The full-source quote matched verbatim and the app displayed the relevant clause with the model’s question. Sizing was blocked. The student agreed with the treasurer’s role and rephrased the question to ask whether the allocation could affect the next payment. |
 
+## AI prompt evidence and reflection
+
+The exact [ChatGPT extraction prompt and response](ai-amendment-evidence-template.md#exact-prompt-sent) and [Purdue restriction prompt and response](ai-restriction-review.md#exact-prompt-sent) are retained with the source checks. For the same restriction prompt, a [separate ChatGPT comparison](ai-restriction-review.md#same-prompt-comparison-with-chatgpt) was recorded after the videos. This compares two model outputs on the same input. The app and report use a shared calculation engine.
+
+ChatGPT successfully turned the original clause into structured terms with quotes that could be checked. Purdue identified the right decision-maker and the payment issue, but quoted more text than requested and made the review question stronger than the source. The quote guard verified attribution. The human source check resolved what the text actually required. The response supplied no authority to override the treasurer restriction.
+
+## Data redistribution boundary
+
+The frozen third-party inputs include Yahoo Finance quotes and Invesco capital-market assumptions. Yahoo Finance's data-provider notice prohibits redistribution. This repository has no documented separate redistribution permission for its Yahoo archives or the Invesco inputs. The checked-in data are a reproducibility record for the classroom analysis, and public reuse of those data requires permission or replacement with appropriately licensed inputs. [Yahoo Finance data notice](https://help.yahoo.com/kb/finance/article-exchanges-data-delays-sln2310.html) · [Forward input provenance](../data/forward-assumptions.json)
+
+## Financial sensitivity follow-up
+
+The forward optimizer selects 10% SGOV, 75% USIG, and 15% VT at 5.51% modeled net. That mix falls outside the historical 70–90% SGOV monitoring range and has a materially different credit exposure. The historical range is a monitoring reference for the paper pilot. Raising the illustrative inflation input from 2.50% to 3.70% raises the CPI-plus-3% hurdle from 5.50% to 6.70%. Holding the nominal forward estimates fixed, the paper pilot misses by 2.58 percentage points and the forward-selected mix misses by 1.19 points. This sensitivity re-screens the two reported portfolios at the higher hurdle. The funding hold still applies. [Forward portfolios](../data/forward-output.md)
+
 ## Capstone routine verification
 
 The previously executed capstone suite passed 34 tests on Python 3.13.18. Handwritten fixtures exercised the confirmation gate, rejected unsupported or contradictory inputs, and covered the API failure path with a mocked client. The offline sizing report used fixed illustrative terms. [Routine tests](../tests/test_amendment.py) · [Fixture](../tests/fixtures/amendment-extraction.json) · [Offline sizing report](../data/amendment-output.md)
@@ -36,6 +50,8 @@ On December 5, 2026, Eastern time, a disposable copy of published commit `1d5c44
 The two README report commands reproduced the saved amendment and forward outputs byte for byte. A separate AppTest check pasted the saved genuine JSON in Manual fallback, observed no candidate before confirmation, then confirmed the displayed **1.0606%** maximum DUOL weight and **$2,500** modeled loss. The test used the restored 74% gross margin. The published locked scenario was not rerun.
 
 ### Final pre-recording cold check
+
+Codex executed this cold check in a disposable environment.
 
 A new disposable copy of published commit `f25ffe352c9a28b8e709c099a18ddf0b6c44021a` used the local app revisions and the README’s Python 3.13.18 and virtual environment commands. Dependency installation and the localhost Streamlit health and root checks succeeded in about 16 seconds. The first health poll arrived before the listener started and the retry succeeded. With no API key, AppTest rendered the default decision, replayed the original genuine ChatGPT JSON to **1.0606% DUOL** after confirmation, and displayed the retained genuine Purdue restriction finding with sizing blocked. All **38 tests passed** in 4.65 seconds. Historical, forward, and amendment reports matched their saved outputs byte for byte. Total elapsed time was about 39 seconds. The locked run was reviewed from published artifacts. [Run commands](../README.md#run-locally) · [Visible baseline output](../data/amendment-output.md)
 
@@ -177,7 +193,7 @@ Evidence:
 
 ### Execution and cold run
 
-On November 17, 2026, my partner ran an authenticated fresh clone of [the app evidence commit](https://github.com/Mrigna01/FIN439-Campus-Reserve/commit/932aab6a1d71fe7de4fd93e05a998ab4f4e66306) in a disposable folder on macOS ARM64. Python 3.13.18 and Streamlit 1.67.0 were used. The clean run found no setup failure. It tested the README procedure with the supported interpreter on PATH.
+On November 17, 2026, Codex ran an authenticated fresh clone of [the app evidence commit](https://github.com/Mrigna01/FIN439-Campus-Reserve/commit/932aab6a1d71fe7de4fd93e05a998ab4f4e66306) in a disposable folder on macOS ARM64. Python 3.13.18 and Streamlit 1.67.0 were used. The clean run found no setup failure and tested the README procedure with the supported interpreter on PATH. The [original run record](https://github.com/Mrigna01/FIN439-Campus-Reserve/blob/27d7452/docs/validation-and-ai-use.md) identifies this as an agent run.
 
 | Command or check | Result | Wall time |
 |---|---|---:|
@@ -216,5 +232,5 @@ The base retains 10 bp of recurring additional annual costs. The 0 and 30 bp sce
 | 2026-11-17 | ChatGPT through Codex (GPT-6.2-Sol, default) | Adapted lab code, introduced uniform client cost, rule verdicts and common stress execution. Qualified the old pilot as paper-only. | Independent two-asset risk calculation, exact-boundary and cost tests, and app/report comparisons. |
 | 2026-11-17 | ChatGPT through Codex (GPT-6.2-Sol, default) | Checked the prior assumption that an unchanged VT stress allocation was adequate. The earlier gross-style test left 5.51%; the modeled 10 bp base charge moves the same fixed stress to 5.41%. | Generated report and fixed-weight stress test; reviewed the original Lab 15 outputs. |
 | 2026-11-17 | ChatGPT through Codex (GPT-6.2-Sol, default) | Adapted the lab cutoff concept to the real archived VT series, drafted supporting documents and recording scripts. | Tested archive cutoff and checked the GitHub commit objects and date order. |
-| 2026-11-19 | ChatGPT through Codex | Reviewed the original mandate and official fund and settlement sources. Implemented the operational schedule, issuer bound, turnover and liquidity screens plus their tests and documentation. Used dated fund evidence and explicit fictional starting conditions. | Baseline and expanded automated tests, saved report comparison and Streamlit control checks. This operational review was AI-assisted. |
-| 2026-11-19 | ChatGPT through Codex | Researched and documented the forward return proxies and cost references, integrated the optional scenario through the existing engine, and added regression and scenario tests. | Checked publication and measurement dates and arithmetic versus geometric columns. Compared app and generated output. |
+| 2026-11-19 | ChatGPT through Codex. Exact model/version unrecorded. | Reviewed the original mandate and official fund and settlement sources. Implemented the operational schedule, issuer bound, turnover and liquidity screens plus their tests and documentation. Used dated fund evidence and explicit fictional starting conditions. | Baseline and expanded automated tests, saved report comparison and Streamlit control checks. This operational review was AI-assisted. |
+| 2026-11-19 | ChatGPT through Codex. Exact model/version unrecorded. | Researched and documented the forward return proxies and cost references, integrated the optional scenario through the existing engine, and added regression and scenario tests. | Checked publication and measurement dates and arithmetic versus geometric columns. Compared app and generated output. |

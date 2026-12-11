@@ -27,12 +27,8 @@ This manifest indexes the capstone submission package and the published locked e
 | 2 | FIN 439 Capstone — Technical Walkthrough — From DUOL Valuation to Position Size | 3:42 | 0:02 AI disclosure · 0:19 setup and fallback · 0:36 valuation inputs · 0:58 sizing limits · 1:38 cross-component test · 2:21 locked test · 3:17 limitations | Watch page and runtime checked. Captions unavailable in checked player. |
 | 3 | FIN 439 Capstone — Investment Committee Recommendation for the Scholarship Reserve | 4:17 | 0:01 AI disclosure · 0:16 committee requests · 0:34 return hurdle · 1:18 amendment · 1:59 sizing · 2:40 locked stress · 3:23 reconsideration conditions · 4:03 closing request | Watch page and runtime checked. Captions unavailable in checked player. |
 
-## Submission checks
+## Submission status
 
-- [x] Approve both recommendations.
-- [x] Review the separate restriction interpretation before recording.
-- [x] Publish the written package, video links, corrected transcripts, verified runtimes, and evidence timestamps.
-- [ ] Verify Unlisted or Public visibility and enabled captions in YouTube.
-- [ ] Submit the linked package and matching Markdown attachments in Brightspace, then confirm the receipt.
+The repository includes the written package, video links, corrected transcripts, verified runtimes, and evidence timestamps. YouTube captions were unavailable in the checked player. Brightspace receipt status is unverified in GitHub.
 
 [Official capstone brief](https://github.com/CinderZhang/FIN43900-Fall2026/blob/ba2bc0d/projects/capstone-integrated-financial-analysis-system.md) · [Checklist](https://github.com/CinderZhang/FIN43900-Fall2026/blob/ba2bc0d/projects/major-project-student-checklist.md) · [Week 16 guidance](https://github.com/CinderZhang/FIN43900-Fall2026/blob/ba2bc0d/lessons/week-16/capstone-submission-week.md)

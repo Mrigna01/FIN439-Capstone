@@ -57,7 +57,7 @@ def render(inputs=DEFAULT, include_stress=True, *, forward=False):
         "| Return before additional cost | " + " | ".join(f"{s['return']:.2%}" for s in estimate["sleeves"]) + " |",
         "| Volatility | " + " | ".join(f"{s['volatility']:.2%}" for s in estimate["sleeves"]) + " |", "",
         "| Mix | " + " | ".join(TICKERS) + " | Return before extra cost | Net return | Volatility | Eligible reserve | Verdict |",
-        "|---|---:|---:|---:|---:|---:|---:|---:|---|",
+        "|---|---:|---:|---:|---:|---:|---:|---:|---:|---|",
     ])
     for name, mix in result["mixes"].items():
         weights = " | ".join(f"{w:.0%}" for w in mix["weights"])

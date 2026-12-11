@@ -57,3 +57,17 @@ I agreed that the treasurer should review the possible impact on the next schola
 > Has the treasurer assessed whether the proposed allocation could affect the next scholarship payment?
 
 That keeps the question within what the clause requires. The treasurer’s assessment remains unresolved, so the app continues to block sizing in this case.
+
+## Same-prompt comparison with ChatGPT
+
+On December 10, 2026 (Eastern time), ChatGPT processed the exact restriction-review prompt above as a separate submission-audit check. The model version was not recorded for this chat. This comparison was performed after recording and was not part of the locked run.
+
+```json
+{
+  "quote": "A prior quarter running light does not automatically close the file. Before putting the proposal on the agenda, use the treasurer's judgment about whether the next scholarship payment could be affected. An informal assurance from the investment team is insufficient.",
+  "interpretation": "Before the proposal goes on the agenda, the treasurer must assess whether it could affect the next scholarship payment. A lighter prior quarter and informal assurance from the investment team do not resolve the condition.",
+  "review_question": "Has the treasurer assessed whether the proposed allocation could affect the next scholarship payment?"
+}
+```
+
+Both responses identify the treasurer and the possible effect on the next payment. The Purdue output quoted the entire amendment and asked for a formal judgment that there would be no effect. ChatGPT returned the exact added paragraph and framed the question around assessing possible impact. This matches the earlier documented student reading. One agreement on a bounded example supplies a useful comparison, while the original source remains the evidence and the treasurer condition remains unresolved.
