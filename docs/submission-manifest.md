@@ -1,10 +1,10 @@
-# FIN 439 capstone submission manifest — draft
+# FIN 439 capstone submission manifest
 
-GitHub main already contains the written package and locked evidence. This revision includes the pre-recording cleanup. The frozen submission commit remains pending.
+This manifest indexes the capstone submission package and the published locked evidence.
 
 | # | Artifact | Location | Status |
 |---:|---|---|---|
-| 1 | Capstone repository | [FIN439-Capstone](https://github.com/Mrigna01/FIN439-Capstone) | Baseline and locked evidence published. Final freeze and instructor access check pending. |
+| 1 | Capstone repository | [FIN439-Capstone](https://github.com/Mrigna01/FIN439-Capstone) | Public repository with the written package and locked evidence. |
 | 2 | README and run instructions | [README.md](https://github.com/Mrigna01/FIN439-Capstone/blob/main/README.md) | Published on main with pre-recording updates. |
 | 3 | Visible executed output | [Offline sizing output](https://github.com/Mrigna01/FIN439-Capstone/blob/1d5c4443fdc8dc9647237946e07ba6880dc478a4/data/amendment-output.md) · [Genuine confirmed screen](https://github.com/Mrigna01/FIN439-Capstone/blob/1d5c4443fdc8dc9647237946e07ba6880dc478a4/docs/manual-ai-result.png) | Published |
 | 4 | Optional deployment | — | Local Streamlit app |
@@ -21,7 +21,7 @@ GitHub main already contains the written package and locked evidence. This revis
 
 ## Video evidence index
 
-| Video | Proposed YouTube title | Duration evidence | Final evidence timestamps | Access check |
+| Video | Video title | Duration evidence | Final evidence timestamps | Access check |
 |---|---|---|---|---|
 | 1 | FIN 439 Capstone — Building and Checking the AI Amendment Review | 3:51 | 0:03 AI disclosure and integration · 0:57 original extraction · 1:07 NAV-budget source check · 1:57 treasurer restriction · 2:23 challenge · 2:48 revised question · 3:38 recommendations | Watch page and runtime checked. Captions unavailable in checked player. |
 | 2 | FIN 439 Capstone — Technical Walkthrough — From DUOL Valuation to Position Size | 3:42 | 0:02 AI disclosure · 0:19 setup and fallback · 0:36 valuation inputs · 0:58 sizing limits · 1:38 cross-component test · 2:21 locked test · 3:17 limitations | Watch page and runtime checked. Captions unavailable in checked player. |
@@ -31,9 +31,8 @@ GitHub main already contains the written package and locked evidence. This revis
 
 - [x] Approve both recommendations.
 - [x] Review the separate restriction interpretation before recording.
-- [x] Record the final frozen GitHub commit and verify grader access and links.
-- [x] Upload three face-on-camera videos as Unlisted or Public, enable captions and correct material terms, numbers and names. Add transcript links, titles, final durations and timestamp indices.
-- [x] Check the Brightspace assignment header for the enforced deadline and submission fields. Attach the same memo, validation record and launch-post Markdown files. Include the manifest, repository and video links, and transcripts or their links as directed.
-- [x] Submit, open the Brightspace receipt and confirm its attachments and links.
+- [x] Publish the written package, video links, corrected transcripts, verified runtimes, and evidence timestamps.
+- [ ] Verify Unlisted or Public visibility and enabled captions in YouTube.
+- [ ] Submit the linked package and matching Markdown attachments in Brightspace, then confirm the receipt.
 
 [Official capstone brief](https://github.com/CinderZhang/FIN43900-Fall2026/blob/ba2bc0d/projects/capstone-integrated-financial-analysis-system.md) · [Checklist](https://github.com/CinderZhang/FIN43900-Fall2026/blob/ba2bc0d/projects/major-project-student-checklist.md) · [Week 16 guidance](https://github.com/CinderZhang/FIN43900-Fall2026/blob/ba2bc0d/lessons/week-16/capstone-submission-week.md)

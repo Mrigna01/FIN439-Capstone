@@ -1,6 +1,6 @@
 # Capstone recording guide
 
-Record with your face on camera, enable transcripts, and upload each video to YouTube as Unlisted or Public. The segment lengths are planning targets. YouTube URLs, actual durations, final timestamps and corrected transcript links are pending. Speak the two opening statements in each outline.
+Record with your face on camera, enable transcripts, and upload each video to YouTube as Unlisted or Public. The segment lengths are planning targets. The [submission manifest](submission-manifest.md) lists the recorded videos, actual durations, evidence timestamps and corrected transcript links. Speak the two opening statements in each outline.
 
 ## Video 1 — How I built it with AI (maximum 6:00)
 

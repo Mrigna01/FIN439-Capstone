@@ -1,4 +1,4 @@
-# Capstone pre-recording submission audit
+# Capstone submission audit
 
 | Course requirement | Evidence and status |
 |---|---|
@@ -9,10 +9,10 @@
 | Cross-component test | [Adjusted-quote guard test](../tests/test_amendment.py) blocks DUOL sizing while preserving the ETF outputs and checks. |
 | Two recommendations, conditions and reversal triggers | [Decision memo](decision-memo.md), Both recommendations approved by the student. |
 | AI and ownership opening statements | Present in the [README](../README.md), [memo](decision-memo.md), [launch draft](launch-post.md) and all [video outlines](video-scripts.md). |
-| Capstone submission artifacts | Draft [14-row manifest](submission-manifest.md), [launch draft](launch-post.md), [memo](decision-memo.md), and [validation record](validation-and-ai-use.md). Recordings, final transcript links and timestamps, final publication and Brightspace receipt remain pending. |
+| Capstone submission artifacts | [14-row manifest](submission-manifest.md), [launch draft](launch-post.md), [memo](decision-memo.md), and [validation record](validation-and-ai-use.md). The manifest includes all three recordings, corrected transcripts, verified runtimes, and evidence timestamps. |
 
 The validation record labels inherited Project 2 evidence separately. The [archived Project 2 transcripts](project-2/README.md) are background. The legacy locked-cost and ETF reports remain in the repository for provenance.
 
 [Capstone brief](https://github.com/CinderZhang/FIN43900-Fall2026/blob/ba2bc0d/projects/capstone-integrated-financial-analysis-system.md) · [Major-project checklist](https://github.com/CinderZhang/FIN43900-Fall2026/blob/ba2bc0d/projects/major-project-student-checklist.md) · [Week 16 submission guidance](https://github.com/CinderZhang/FIN43900-Fall2026/blob/ba2bc0d/lessons/week-16/capstone-submission-week.md)
 
-The pre-recording disposition is **GO WITH NAMED LIMITATION** for supervised paper review. The treasurer case stays blocked. The student reviewed the retained interpretation and revised the question to ask about possible payment impact. Final artifact access, recordings and receipt remain pending. [Week 15 handout](https://github.com/CinderZhang/FIN43900-Fall2026/blob/ba2bc0d/lessons/week-15/student-handout.md)
+The disposition is **GO WITH NAMED LIMITATION** for supervised paper review. The treasurer case stays blocked. The student reviewed the retained interpretation and revised the question to ask about possible payment impact. The manifest records video access observations and the Brightspace receipt check. [Week 15 handout](https://github.com/CinderZhang/FIN43900-Fall2026/blob/ba2bc0d/lessons/week-15/student-handout.md)
