@@ -23,9 +23,9 @@ GitHub main already contains the written package and locked evidence. This revis
 
 | Video | Proposed YouTube title | Duration evidence | Final evidence timestamps | Access check |
 |---|---|---|---|---|
-| 1 | FIN 439 Capstone — Building and Checking the AI Amendment Review | Last supplied cue 3:45. Exact runtime pending. | 0:03 AI disclosure and integration · 0:57 original extraction · 1:07 NAV-budget source check · 1:57 treasurer restriction · 2:23 challenge · 2:48 revised question · 3:38 recommendations | Playback and captions pending verification |
-| 2 | FIN 439 Capstone — Technical Walkthrough — From DUOL Valuation to Position Size | Last supplied cue 3:27. Exact runtime pending. | 0:02 AI disclosure · 0:19 setup and fallback · 0:36 valuation inputs · 0:58 sizing limits · 1:38 cross-component test · 2:21 locked test · 3:17 limitations | Playback and captions pending verification |
-| 3 | FIN 439 Capstone — Investment Committee Recommendation for the Scholarship Reserve | Last supplied cue 4:11. Exact runtime pending. | 0:01 AI disclosure · 0:16 committee requests · 0:34 return hurdle · 1:18 amendment · 1:59 sizing · 2:40 locked stress · 3:23 reconsideration conditions · 4:03 closing request | Playback and captions pending verification |
+| 1 | FIN 439 Capstone — Building and Checking the AI Amendment Review | 3:51 | 0:03 AI disclosure and integration · 0:57 original extraction · 1:07 NAV-budget source check · 1:57 treasurer restriction · 2:23 challenge · 2:48 revised question · 3:38 recommendations | Watch page and runtime checked. Captions unavailable in checked player. |
+| 2 | FIN 439 Capstone — Technical Walkthrough — From DUOL Valuation to Position Size | 3:42 | 0:02 AI disclosure · 0:19 setup and fallback · 0:36 valuation inputs · 0:58 sizing limits · 1:38 cross-component test · 2:21 locked test · 3:17 limitations | Watch page and runtime checked. Captions unavailable in checked player. |
+| 3 | FIN 439 Capstone — Investment Committee Recommendation for the Scholarship Reserve | 4:17 | 0:01 AI disclosure · 0:16 committee requests · 0:34 return hurdle · 1:18 amendment · 1:59 sizing · 2:40 locked stress · 3:23 reconsideration conditions · 4:03 closing request | Watch page and runtime checked. Captions unavailable in checked player. |
 
 ## Submission checks
 
