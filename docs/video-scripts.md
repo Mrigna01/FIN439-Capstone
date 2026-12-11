@@ -1,21 +1,21 @@
 # Capstone recording guide
 
-Record with your face on camera, enable transcripts, and upload each video to YouTube as Unlisted or Public. The segment lengths are planning targets. YouTube URLs, actual durations, final timestamps and corrected transcript links are pending. Speak the two opening statements in each outline. Keep the capstone draft decisions subject to your approval.
+Record with your face on camera, enable transcripts, and upload each video to YouTube as Unlisted or Public. The segment lengths are planning targets. YouTube URLs, actual durations, final timestamps and corrected transcript links are pending. Speak the two opening statements in each outline.
 
 ## Video 1 — How I built it with AI (maximum 6:00)
 
-**Opening AI statement.** I used Codex to integrate my previous projects, build and test the review workflow, and draft materials. I used ChatGPT to extract terms from a fictional amendment through the app’s manual fallback.
+**Opening AI statement.** I used Codex to integrate my prior projects, build and test the app and its review controls, and draft materials. I used ChatGPT for the original manual amendment extraction and Purdue GenAI Studio for a separate restriction review.
 
 **Opening ownership statement.** The analysis and the decision are mine. This is for education, not investment advice.
 
-- **About 1 minute.** State the committee question and show the reused valuation and ETF engines. Explain the link from DUOL Low-case value to a paper position limit.
-- **About 2 minutes.** Show the saved exact prompt and original ChatGPT response. Explain your question about the 25 bp denominator. Point to the words “total portfolio NAV” and say why you accepted the extraction. Show source confirmation and the 1.0606% paper result.
-- **About 1½ minutes.** Explain what the guard checks and the difference between a genuine model response, authored test fixtures and the later live API smoke check. Mention that the live check stopped at extraction validation.
-- **About 1 minute.** Describe your own AI-off prediction and the subsequent commit and run sequence using saved evidence. Close with what the AI contribution changed in the workflow.
+1. **Opening and scope (0:00–0:45 planned).** Speak both statements. In the running app, show the default 75% SGOV / 25% VT paper pilot and funding hold. Explain that Codex helped connect the valuation and portfolio engines.
+2. **Original manual run (0:45–2:10).** Under **DUOL Amendment Review**, choose **Original amendment** and **Manual fallback**. Paste the original saved ChatGPT JSON. Point to the quote with “25 basis points of total portfolio NAV.” Explain your documented denominator check and acceptance. Confirm on screen and show **1.0606% DUOL**, **25 bp ($2,500)** and paper review only.
+3. **Separate ambiguous restriction (2:10–4:30).** Switch **Fictional amendment case** to **Additional treasurer restriction**. Select **Manual fallback** and paste the retained Purdue API response from the restriction evidence file. Say that this is a replay of actual Purdue output. Read the exact passage and the model’s interpretation and question. Explain what you personally checked only after doing that review. Show that the warning persists, the app offers no sizing confirmation, and the ETF baseline remains. Show that the raw response quoted the whole amendment. The guard matches that text verbatim and displays the added passage for review.
+4. **Close (4:30–5:30).** The model interprets wording and proposes a question for a human. The guard checks quote attribution and shape. Deterministic policy keeps the unresolved case from sizing. State the two approved recommendations. Keep the original human denominator check, the separate Purdue response, and authored fixtures distinct.
 
 ## Video 2 — Technical overview (maximum 10:00)
 
-**Opening AI statement.** I used Codex to build and test the integration and draft materials. I used ChatGPT to extract the fictional amendment terms for source confirmation.
+**Opening AI statement.** I used Codex to integrate my prior projects, build and test the app and its review controls, and draft materials. I used ChatGPT for the original manual amendment extraction and Purdue GenAI Studio for a separate restriction review.
 
 **Opening ownership statement.** The analysis and the decision are mine. This is for education, not investment advice.
 
@@ -29,7 +29,7 @@ Record with your face on camera, enable transcripts, and upload each video to Yo
 
 **First frame and opening.** Keep the Streamlit app running on screen with your face on camera while you speak both opening statements.
 
-**Opening AI statement.** I used Codex to integrate and test this app and draft materials. I used ChatGPT to extract the hypothetical amendment terms and checked them against the source myself.
+**Opening AI statement.** I used Codex to integrate my prior projects, build and test the app and its review controls, and draft materials. I used ChatGPT for the original manual amendment extraction and Purdue GenAI Studio for a separate restriction review.
 
 **Opening ownership statement.** The analysis and the decision are mine. This is for education, not investment advice.
 

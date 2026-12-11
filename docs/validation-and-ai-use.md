@@ -12,13 +12,18 @@ After confirmation, the app sized the hypothetical allocation at **1.0606% DUOL*
 
 On December 6, 2026, at 02:21:24 UTC, one call to Purdue GenAI Studio using the configured local environment returned a response that passed `validate_extraction()`. The returned model identifier and raw reply were not retained in the smoke record. The check stopped before source confirmation or sizing and did not run a portfolio scenario. The December 5 ChatGPT manual run remains the documented student source challenge. [API implementation](../amendment_ai.py#L68) · [Validation guard](../amendment_ai.py#L105)
 
+## Separate restriction-review case
+
+The new fictional case asks the model to interpret the additional payment-impact language and propose a question for a human reviewer. Purdue GenAI Studio’s retained response identifies the treasurer’s judgment and the insufficiency of an informal investment-team assurance. The guard verifies JSON shape, bounds on text length and an exact source match. If the model quotes the full source verbatim, the app shows the exact additional passage alongside the unverified interpretation and question. It blocks sizing for that case because the judgment is unresolved. The app has no control to clear that restriction. The original prompt, source, confirmation path and deterministic sizing are preserved. [Exact Purdue prompt and response, guard disposition, and pending student review](ai-restriction-review.md)
+
 ## Capstone AI use and disposition
 
 | Interaction | Tool and use | Disposition |
 |---|---|---|
-| December 5–6, 2026 | Codex assisted repository review, integration, validation, test fixtures, and drafting. Model version is unrecorded here. | Routine deterministic tests and evidence reconciliation checked the work. The locked prediction was student-authored with AI closed. The proposed committee recommendations remain subject to student approval. |
+| December 5–6, 2026 | Codex assisted repository review, integration, validation, test fixtures, and drafting. Model version is unrecorded here. | Routine deterministic tests and evidence reconciliation checked the work. The locked prediction was student-authored with AI closed. The student approved both committee recommendations. |
 | December 5, 2026, Eastern | ChatGPT through Manual fallback extracted the fictional amendment. No specific model version was recorded. | I checked the whole-portfolio NAV denominator and accepted the response as returned. |
 | December 6, 2026, UTC | Purdue GenAI Studio ran a separate API extraction smoke check. | The response passed the guard. It was not used in sizing or in the locked run. |
+| December 6, 2026, UTC | Purdue GenAI Studio (`gpt-oss:120b`) interpreted a separate treasurer restriction. | The full-source quote matched verbatim and the app displayed the relevant clause with the model’s question. Sizing was blocked. Student interpretation review is pending. |
 
 ## Capstone routine verification
 
@@ -29,6 +34,10 @@ The previously executed capstone suite passed 34 tests on Python 3.13.18. Handwr
 On December 5, 2026, Eastern time, a disposable copy of published commit `1d5c4443fdc8dc9647237946e07ba6880dc478a4` used the revised draft README and a new Python 3.13.18 environment on macOS. Dependency installation succeeded. A localhost Streamlit server started, its root page and health endpoint responded, and the app opened through Streamlit AppTest without an API key. The initial automated suite had one first-render test timeout at 15 seconds. A rerun in the same clean environment passed all **34 tests** without changes. Cold first render can therefore take longer than the test timeout on this machine.
 
 The two README report commands reproduced the saved amendment and forward outputs byte for byte. A separate AppTest check pasted the saved genuine JSON in Manual fallback, observed no candidate before confirmation, then confirmed the displayed **1.0606%** maximum DUOL weight and **$2,500** modeled loss. The test used the restored 74% gross margin. The published locked scenario was not rerun.
+
+### Final pre-recording cold check
+
+A new disposable copy of published commit `f25ffe352c9a28b8e709c099a18ddf0b6c44021a` used the local app revisions and the README’s Python 3.13.18 and virtual environment commands. Dependency installation and the localhost Streamlit health and root checks succeeded in about 16 seconds. The first health poll arrived before the listener started and the retry succeeded. With no API key, AppTest rendered the default decision, replayed the original genuine ChatGPT JSON to **1.0606% DUOL** after confirmation, and displayed the retained genuine Purdue restriction finding with sizing blocked. All **38 tests passed** in 4.65 seconds. Historical, forward, and amendment reports matched their saved outputs byte for byte. Total elapsed time was about 39 seconds. The locked run was reviewed from published artifacts. [Run commands](../README.md#run-locally) · [Visible baseline output](../data/amendment-output.md)
 
 ### Cross-component test
 
@@ -47,6 +56,32 @@ The student locked the AI-off prediction on GitHub before the reported December 
 | Positive weight, issuer screen passes, paper-review action stays the same | The candidate remained positive, passed the modeled issuer screen under stated assumptions, and remained eligible for paper review only |
 
 The result supports the stated directions and approximate magnitudes. The baseline screenshot is cropped to sizing and loss. Other baseline figures are corroborated by the saved sizing output and manual AI evidence. The screenshots do not show separate EBIT, FCFF, or terminal-value outputs. The changed run establishes passage of the displayed paper-review screens. The amended portfolio’s annual return hurdle, liquidity, permissions, and turnover remain unresolved. The published assumptions file retains the 0.74 base value. [Baseline sizing output](../data/amendment-output.md) · [Confirmed manual run](manual-ai-result.png)
+
+## Week 15 claim-to-evidence map
+
+| Claim and decision use | Component and source/as-of | Convention and units | Output and verified evidence | Owner and reversal trigger |
+|---|---|---|---|---|
+| Retain the ETF-only paper pilot | Campus engine. USD adjusted ETF closes through Sep. 30, 2026, retrieved Oct. 22. Nov. 17 historical case. | Annualized arithmetic total-return proxy net of 10 bp additional annual cost. Weights and reserve share of NAV. | 75% SGOV / 25% VT, 5.66% modeled net, 75% eligible reserve. Historical output and constraint tests reproduce. [Historical output](../data/decision-output.md) | Analyst and committee. Review if the pilot fails its return or reserve rule or the signal is unavailable or nonpositive. |
+| Hold funding | Fixed ETF allocation on the Nov. 19, 2026 forward estimates and operational evidence. | Nominal annual net return, 5.50% hurdle. Liquidity in business days and turnover as share of NAV. | 4.12% net for the fixed pilot. Scholarship payment schedules are illustrative. Operational readiness stays open. [Forward output](../data/forward-output.md) | Treasurer and committee. Revisit funding with refreshed inputs that support the return hurdle and independently verified payment, execution and permission checks. |
+| Size only a hypothetical DUOL paper candidate after source confirmation | Sep. 21, 2026 DUOL DCF and close, Nov. 19 replay. Dec. 5 Eastern genuine manual run. | USD per diluted share compared with unadjusted USD close. Loss and position limits use total portfolio NAV. | $114.20 vs. $149.42, 23.57% downside, 1.0606% DUOL, 25 bp ($2,500) loss binding. Original confirmed run reproduces. [Manual evidence](ai-amendment-evidence-template.md) | Analyst verifies quote and inputs. Committee owns authority and limits. Withdraw the candidate on invalid or stale inputs, unresolved terms, or a failed issuer screen. |
+| A weaker operating assumption changes size while the paper decision holds | Dec. 6, 2026 UTC locked record. Changed 2030 gross margin from 74% to 72% of revenue. | Low-case USD/share, stock downside and position fraction of portfolio NAV. | $106.33, 28.84%, 0.8668% DUOL. Budget still binds and paper review remains the displayed action. The screenshots establish the displayed screens only. [Locked evidence](capstone-locked-result.md) | Student owns the locked record. Withdraw this sensitivity claim if source assumptions or saved results fail reconciliation. |
+| Approve supervised paper review only | App and guards as verified in the pre-recording cold run, original manual check, and separate Dec. 6 UTC restriction response. | Exact source evidence and human confirmation for original terms. Quote and format checks only for the new interpretation. | Adjusted quote fixture blocks DUOL and preserves ETF checks. Genuine restriction replay shows the question and remains blocked. [Tests](../tests/test_amendment.py) · [Restriction finding](ai-restriction-review.md) | Reviewer checks meaning and committee owns scope. Suspend paper use on accepted bad inputs, bypassed confirmation, or failed cold reproduction. No funded mandate claim. |
+
+## Interface audit
+
+| Interface | Expected contract | Observed input and handling | Decision consequence |
+|---|---|---|---|
+| DUOL FCFF `low_valuation()` and `load_close()` → `review()` | Same DUOL entity, positive finite USD per share, unadjusted close and identical Sep. 21 valuation and quote date at or before the replay. Explicit frozen Low case and archived model version. | Close matched from Nasdaq and Yahoo archives. $114.20 Low and $149.42 close give `max(0, 1 − low / close)`. The loss is a dimensionless scenario fraction, with no frequency or annualization. Bad basis, date, or positive-value checks block the DUOL path. Adjusted-basis rejection is tested. [Interface code](../amendment.py) | Wrong basis can distort the denominator and paper weight. ETF baseline remains available when DUOL evidence is rejected. |
+| Confirmed amendment and downside → paper-size rule | Original case authorizes hypothetical review, cap as % of total NAV, budget as bp of total NAV, both converted to decimal fractions. Confirmed quotes and conditions must match the source. | Min of available VT, direct cap and budget divided by positive downside. Verified cases preserve the ETF checks and reassign weight from VT. Missing, contradictory, unconfirmed or invalid terms give no sizing authority. | Protects the reserve and keeps trade and funding permissions outside the app. |
+| Restricted prose → human review | Model identifies the condition and provides a verbatim quote. Additional restriction stays unresolved. | The guard matches the source exactly and bounds the output shape. Interpretation and proposed question remain subject to human review. This case returns no terms to the sizing function, including after a case switch. | A fabricated quote is rejected. Even a genuine accepted quote cannot clear the block. |
+
+## Three-item failure budget
+
+| Priority | Failure mode and decision impact | Decisive test and status | Response and owner |
+|---:|---|---|---|
+| 1 | DUOL quote/date basis, stale valuation, or wrong scenario distorts downside and the sizing limit. | Adjusted-quote rejection and frozen output reproduction verified. A funded review would require independently refreshed matched-date sources and sensitivity checks. | Analyst blocks the candidate on mismatch and refreshes evidence before any new mandate decision. |
+| 2 | Misread amendment terms, stale confirmation or an unresolved restriction permits a paper proposal that should stay blocked. | Fixtures cover source/units/authority errors and case switching. Genuine restriction replay displayed a blocked result. Student interpretation check remains pending. | Analyst compares the quoted clause and model interpretation. Treasurer owns payment-impact judgment. Committee owns any new authority. |
+| 3 | A modeled allocation is mistaken for evidence of funding readiness. | Forward shortfall verified. Five-day liquidity, payout readiness, permissions, cumulative turnover and amended annual return require actual evidence. | Treasurer reconciles dates, balances, permitted orders and costs. Committee maintains funding hold until these checks and the forward hurdle are resolved. |
 
 ## Evidence inherited from Project 2
 

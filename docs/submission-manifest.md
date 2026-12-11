@@ -1,17 +1,17 @@
 # FIN 439 capstone submission manifest — draft
 
-Repository links for revised files point to their intended GitHub destinations. Publish the approved package and replace draft branch links with the frozen commit where practical. The locked evidence is already published at its immutable commit.
+GitHub main already contains the written package and locked evidence. This revision includes the pre-recording cleanup. The frozen submission commit remains pending.
 
 | # | Artifact | Location | Status |
 |---:|---|---|---|
 | 1 | Capstone repository | [FIN439-Capstone](https://github.com/Mrigna01/FIN439-Capstone) | Baseline and locked evidence published. Final freeze and instructor access check pending. |
-| 2 | README and run instructions | [README.md](https://github.com/Mrigna01/FIN439-Capstone/blob/main/README.md) | Capstone draft pending publication |
+| 2 | README and run instructions | [README.md](https://github.com/Mrigna01/FIN439-Capstone/blob/main/README.md) | Published on main with pre-recording updates. |
 | 3 | Visible executed output | [Offline sizing output](https://github.com/Mrigna01/FIN439-Capstone/blob/1d5c4443fdc8dc9647237946e07ba6880dc478a4/data/amendment-output.md) · [Genuine confirmed screen](https://github.com/Mrigna01/FIN439-Capstone/blob/1d5c4443fdc8dc9647237946e07ba6880dc478a4/docs/manual-ai-result.png) | Published |
 | 4 | Optional deployment | — | Local Streamlit app |
-| 5 | Decision memo | [Decision memo](https://github.com/Mrigna01/FIN439-Capstone/blob/main/docs/decision-memo.md) | Proposed decisions pending student approval and publication |
-| 6 | Validation and AI use | [Validation record](https://github.com/Mrigna01/FIN439-Capstone/blob/main/docs/validation-and-ai-use.md) · [Locked evidence commit](https://github.com/Mrigna01/FIN439-Capstone/commit/1d5c4443fdc8dc9647237946e07ba6880dc478a4) | Locked evidence published. Updated validation draft pending publication. |
-| 7 | Launch-post draft | [Launch-post draft](https://github.com/Mrigna01/FIN439-Capstone/blob/main/docs/launch-post.md) | Pending publication in the repo. External launch-post publication is optional. |
-| 8 | Load-bearing AI component | [`amendment_ai.py::request_extraction()`](https://github.com/Mrigna01/FIN439-Capstone/blob/1d5c4443fdc8dc9647237946e07ba6880dc478a4/amendment_ai.py#L68) · [Validation guard](https://github.com/Mrigna01/FIN439-Capstone/blob/1d5c4443fdc8dc9647237946e07ba6880dc478a4/amendment_ai.py#L105) · [Confirmation gate](https://github.com/Mrigna01/FIN439-Capstone/blob/1d5c4443fdc8dc9647237946e07ba6880dc478a4/amendment_ai_ui.py#L8) · [Manual evidence](https://github.com/Mrigna01/FIN439-Capstone/blob/1d5c4443fdc8dc9647237946e07ba6880dc478a4/docs/ai-amendment-evidence-template.md) · [Guard tests](https://github.com/Mrigna01/FIN439-Capstone/blob/1d5c4443fdc8dc9647237946e07ba6880dc478a4/tests/test_amendment.py) | Code and manual evidence published |
+| 5 | Decision memo | [Decision memo](https://github.com/Mrigna01/FIN439-Capstone/blob/main/docs/decision-memo.md) | Published on main. Student approved both recommendations. |
+| 6 | Validation and AI use | [Validation record](https://github.com/Mrigna01/FIN439-Capstone/blob/main/docs/validation-and-ai-use.md) · [Locked evidence commit](https://github.com/Mrigna01/FIN439-Capstone/commit/1d5c4443fdc8dc9647237946e07ba6880dc478a4) | Published on main. Includes the Week 15 validation tables. |
+| 7 | Launch-post draft | [Launch-post draft](https://github.com/Mrigna01/FIN439-Capstone/blob/main/docs/launch-post.md) | Draft published on main. External publication is optional. |
+| 8 | Load-bearing AI component | [`amendment_ai.py::request_extraction()`](https://github.com/Mrigna01/FIN439-Capstone/blob/1d5c4443fdc8dc9647237946e07ba6880dc478a4/amendment_ai.py#L68) · [Validation guard](https://github.com/Mrigna01/FIN439-Capstone/blob/1d5c4443fdc8dc9647237946e07ba6880dc478a4/amendment_ai.py#L105) · [Confirmation gate](https://github.com/Mrigna01/FIN439-Capstone/blob/1d5c4443fdc8dc9647237946e07ba6880dc478a4/amendment_ai_ui.py#L8) · [Manual evidence](https://github.com/Mrigna01/FIN439-Capstone/blob/1d5c4443fdc8dc9647237946e07ba6880dc478a4/docs/ai-amendment-evidence-template.md) · [Restriction case guard](https://github.com/Mrigna01/FIN439-Capstone/blob/main/amendment_review_case.py#L33) · [Restriction review evidence](https://github.com/Mrigna01/FIN439-Capstone/blob/main/docs/ai-restriction-review.md) · [Guard tests](https://github.com/Mrigna01/FIN439-Capstone/blob/1d5c4443fdc8dc9647237946e07ba6880dc478a4/tests/test_amendment.py) | Original and restriction cases published. Student review of the restriction interpretation remains pending. |
 | 9 | Video 1 — Building with AI | YouTube link pending | ≤6:00. Face on camera. |
 | 10 | Transcript 1 | [Planned GitHub destination](https://github.com/Mrigna01/FIN439-Capstone/blob/main/docs/transcript-video-1.txt) | Pending recording and caption review |
 | 11 | Video 2 — Technical overview | YouTube link pending | ≤10:00. Face on camera. |
@@ -29,8 +29,9 @@ Repository links for revised files point to their intended GitHub destinations. 
 
 ## Submission checks
 
-- [ ] Approve both recommendations and review first-person AI disclosures.
-- [ ] Push the approved package and record the frozen GitHub commit. Verify links from an authorized reviewer account or signed out for public artifacts.
+- [x] Approve both recommendations.
+- [ ] Review the separate restriction interpretation before recording.
+- [ ] Record the final frozen GitHub commit and verify grader access and links.
 - [ ] Upload three face-on-camera videos as Unlisted or Public, enable captions and correct material terms, numbers and names. Add transcript links, titles, final durations and timestamp indices.
 - [ ] Check the Brightspace assignment header for the enforced deadline and submission fields. Attach the same memo, validation record and launch-post Markdown files. Include the manifest, repository and video links, and transcripts or their links as directed.
 - [ ] Submit, open the Brightspace receipt and confirm its attachments and links.

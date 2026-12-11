@@ -1,12 +1,12 @@
 # FIN 439 Capstone — Integrated Financial Analysis System
 
-I used Codex to inspect and integrate my earlier projects, build and test the app and its AI guard, and prepare submission drafts. I used ChatGPT through the app’s manual fallback to extract terms from a fictional DUOL amendment.
+I used Codex to integrate my prior projects, build and test the app and its review controls, and draft materials. I used ChatGPT for the original manual amendment extraction and Purdue GenAI Studio for a separate restriction review.
 
 The analysis and the decision are mine. This project is for education, not investment advice.
 
 ## The committee decision
 
-**Proposed financial action.** Retain the 75% SGOV / 25% VT ETF-only paper pilot and hold funding. Under a fictional DUOL amendment, the app can size a candidate for paper review after source confirmation. **Proposed system verdict.** Approve for supervised paper review within the demonstrated scope, with a separate review required before deployment or funded use. [Decision memo](docs/decision-memo.md)
+**Financial action.** Retain the 75% SGOV / 25% VT ETF-only paper pilot and hold funding. Under a fictional DUOL amendment, the app can size a candidate for paper review after source confirmation. **System verdict.** Approve for supervised paper review within the demonstrated scope, with a separate review required before deployment or funded use. [Decision memo](docs/decision-memo.md)
 
 | Evidence | Result |
 |---|---|
@@ -47,6 +47,10 @@ python report.py --forward
 ```
 
 The amendment report is an offline calculation using fixed illustrative terms. The validation record identifies the genuine manual AI evidence, fixture tests, and locked record separately. [Validation and AI use](docs/validation-and-ai-use.md)
+
+## Separate restriction review
+
+Select **Additional treasurer restriction** under **Fictional amendment case**. In **Manual fallback**, paste the saved Purdue JSON under **Retained response for the demo** to display its interpretation and question. This is a replay of a genuine API response. The app verifies the quote and format and shows the model’s suggestions for human review. An unresolved treasurer judgment blocks sizing from this case, including after switching from a confirmed original case. Return to **Original amendment** and confirm its source terms to reproduce the documented sizing. [Genuine restriction review](docs/ai-restriction-review.md)
 
 ## Model, data and reuse
 

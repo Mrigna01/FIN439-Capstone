@@ -65,7 +65,7 @@ Fictional amendment:
 """ + SOURCE
 
 
-def request_extraction():
+def request_extraction(prompt=None):
     """Submit the exact review prompt to the Purdue GenAI Studio chat-completions API."""
     key = os.getenv("GENAI_API_KEY", "").strip()
     if not key:
@@ -75,7 +75,7 @@ def request_extraction():
         response = requests.post(
             ENDPOINT,
             headers={"Authorization": f"Bearer {key}", "Content-Type": "application/json"},
-            json={"model": model, "messages": [{"role": "user", "content": build_prompt()}],
+            json={"model": model, "messages": [{"role": "user", "content": build_prompt() if prompt is None else prompt}],
                   "stream": False},
             timeout=120,
             allow_redirects=False,

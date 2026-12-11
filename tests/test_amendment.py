@@ -10,6 +10,8 @@ import requests
 
 from amendment_ai import ENDPOINT, SOURCE, build_prompt, request_extraction
 from amendment import load_close, low_valuation, review
+from amendment_ai_ui import ORIGINAL_CASE, REVIEW_CASE
+from amendment_review_case import ADDITIONAL_PASSAGE, EXTENDED_SOURCE, build_review_prompt, validate_review_finding
 from campus import run
 from operations import load_evidence
 
@@ -184,3 +186,60 @@ class AmendmentTests(unittest.TestCase):
         self.assertEqual(request["headers"]["Authorization"], "Bearer fixture-key")
         self.assertEqual(request["json"]["messages"], [{"role": "user", "content": build_prompt()}])
         self.assertFalse(request["allow_redirects"])
+
+
+class RestrictionCaseTests(unittest.TestCase):
+    # Handwritten fixture. This is not an AI observation.
+    FINDING = {
+        "quote": ADDITIONAL_PASSAGE,
+        "interpretation": "The treasurer must review payment impact before agenda placement.",
+        "review_question": "Has the treasurer evaluated the next scheduled payout?",
+    }
+
+    def test_switching_from_confirmed_original_keeps_restricted_candidate_blocked(self):
+        app = AppTest.from_file(APP, default_timeout=30).run()
+        paste_fixture(app)
+        button(app, CONFIRM).click().run()
+        self.assertIn("1.0606%", rendered(app))
+        selector = lambda: next(w for w in app.selectbox if w.label == "Fictional amendment case")
+        selector().set_value(REVIEW_CASE).run()
+        self.assertNotIn("Maximum paper weight", rendered(app))
+        etf = app.table[0].value.copy()
+        app.text_area[0].set_value(json.dumps(self.FINDING)).run()
+        self.assertFalse(app.exception)
+        self.assertTrue(etf.equals(app.table[0].value))
+        self.assertIn(self.FINDING["review_question"], [item.value for item in app.text])
+        self.assertTrue(any("sizing is blocked" in item.value for item in app.warning))
+        self.assertNotIn(CONFIRM, [w.label for w in app.button])
+        self.assertNotIn("Maximum paper weight", rendered(app))
+        selector().set_value(ORIGINAL_CASE).run()
+        self.assertNotIn("Maximum paper weight", rendered(app))
+
+    def test_exact_whole_source_quote_displays_only_the_additional_passage(self):
+        raw = json.dumps({**self.FINDING, "quote": EXTENDED_SOURCE})
+        finding = validate_review_finding(raw)
+        self.assertTrue(finding["quoted_full_source"])
+        self.assertEqual(finding["quote"], ADDITIONAL_PASSAGE)
+        self.assertEqual(json.loads(raw)["quote"], EXTENDED_SOURCE)
+
+    def test_invalid_quote_and_extra_authority_are_rejected(self):
+        app = AppTest.from_file(APP, default_timeout=30).run()
+        next(w for w in app.selectbox if w.label == "Fictional amendment case").set_value(REVIEW_CASE).run()
+        for finding in ({**self.FINDING, "quote": "An invented clause."},
+                        {**self.FINDING, "authority": True}):
+            with self.subTest(finding=finding):
+                paste_fixture(app, json.dumps(finding))
+                self.assertTrue(any("finding rejected" in item.value for item in app.warning))
+                self.assertNotIn(CONFIRM, [w.label for w in app.button])
+
+    def test_restriction_api_uses_its_own_prompt_and_cannot_grant_sizing(self):
+        app = AppTest.from_file(APP, default_timeout=30).run()
+        next(w for w in app.selectbox if w.label == "Fictional amendment case").set_value(REVIEW_CASE).run()
+        with patch("amendment_ai_ui.request_extraction", return_value=(
+            json.dumps(self.FINDING), "fixture-model", "fixture-time"
+        )) as request:
+            button(app, EXTRACT).click().run()
+        request.assert_called_once_with(build_review_prompt())
+        self.assertIn(self.FINDING["interpretation"], [item.value for item in app.text])
+        self.assertNotIn(CONFIRM, [w.label for w in app.button])
+        self.assertNotIn("Maximum paper weight", rendered(app))

@@ -1,14 +1,12 @@
 # Decision memo — Campus Scholarship Reserve
 
-I used Codex to integrate the valuation and portfolio apps, build and test the review controls, and draft this memo. 
+I used Codex to integrate my prior projects, build and test the app and its review controls, and draft materials. I used ChatGPT for the original manual amendment extraction and Purdue GenAI Studio for a separate restriction review.
 
 The analysis and the decision are mine. This project is for education, not investment advice.
 
 **To:** Scholarship Reserve Investment Committee
 
 **Decision scope:** Fictional $1 million reserve, frozen November 19, 2026 evidence replay
-
-**Status:** Proposed for student review
 
 ## 1. Financial action — retain the ETF-only paper pilot and hold funding
 
