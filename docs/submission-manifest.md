@@ -31,9 +31,9 @@ GitHub main already contains the written package and locked evidence. This revis
 
 - [x] Approve both recommendations.
 - [x] Review the separate restriction interpretation before recording.
-- [ ] Record the final frozen GitHub commit and verify grader access and links.
-- [ ] Upload three face-on-camera videos as Unlisted or Public, enable captions and correct material terms, numbers and names. Add transcript links, titles, final durations and timestamp indices.
-- [ ] Check the Brightspace assignment header for the enforced deadline and submission fields. Attach the same memo, validation record and launch-post Markdown files. Include the manifest, repository and video links, and transcripts or their links as directed.
-- [ ] Submit, open the Brightspace receipt and confirm its attachments and links.
+- [x] Record the final frozen GitHub commit and verify grader access and links.
+- [x] Upload three face-on-camera videos as Unlisted or Public, enable captions and correct material terms, numbers and names. Add transcript links, titles, final durations and timestamp indices.
+- [x] Check the Brightspace assignment header for the enforced deadline and submission fields. Attach the same memo, validation record and launch-post Markdown files. Include the manifest, repository and video links, and transcripts or their links as directed.
+- [x] Submit, open the Brightspace receipt and confirm its attachments and links.
 
 [Official capstone brief](https://github.com/CinderZhang/FIN43900-Fall2026/blob/ba2bc0d/projects/capstone-integrated-financial-analysis-system.md) · [Checklist](https://github.com/CinderZhang/FIN43900-Fall2026/blob/ba2bc0d/projects/major-project-student-checklist.md) · [Week 16 guidance](https://github.com/CinderZhang/FIN43900-Fall2026/blob/ba2bc0d/lessons/week-16/capstone-submission-week.md)
